@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import type { ResultSetHeader } from 'mysql2/promise';
-import { getMysqlPool } from '@/lib/db';
+import { getMysqlPool, ensureSolicitudesTable, getDbDiagnostics } from '@/lib/db';
 import { sendSolicitudNotification } from '@/lib/mailer';
 import { SERVICE_OPTIONS, ContactPreference } from '@/lib/solicitudes';
 
@@ -180,6 +180,7 @@ export async function POST(req: NextRequest) {
 
     try {
       const pool = getMysqlPool();
+      await ensureSolicitudesTable(pool);
       const [result] = await pool.execute<ResultSetHeader>(
         `INSERT INTO solicitudes_servicio
           (nombre, telefono, direccion, servicios, detalles, preferencia_contacto, consentimiento_aceptado, consentimiento_fecha)
@@ -197,13 +198,23 @@ export async function POST(req: NextRequest) {
       );
       insertId = result.insertId;
     } catch (dbErr: unknown) {
-      const code =
-        dbErr && typeof dbErr === 'object' && 'code' in dbErr
-          ? String((dbErr as { code?: unknown }).code)
-          : dbErr instanceof Error
-          ? dbErr.message
-          : 'DB_ERROR';
-      console.error('[solicitudes] Error al guardar en MySQL:', code);
+      const errObj =
+        dbErr && typeof dbErr === 'object'
+          ? (dbErr as { code?: unknown; errno?: unknown; sqlState?: unknown; message?: unknown })
+          : null;
+      const code = errObj?.code ? String(errObj.code) : dbErr instanceof Error ? dbErr.message : 'DB_ERROR';
+      const errno = errObj?.errno !== undefined ? String(errObj.errno) : 'N/A';
+      const sqlState = errObj?.sqlState ? String(errObj.sqlState) : 'N/A';
+      const rawMessage = errObj?.message ? String(errObj.message) : '';
+      const safeMessage = rawMessage.slice(0, 180);
+
+      console.error('[solicitudes] Error MySQL:', {
+        code,
+        errno,
+        sqlState,
+        message: safeMessage,
+        env: getDbDiagnostics(),
+      });
 
       return NextResponse.json(
         {
