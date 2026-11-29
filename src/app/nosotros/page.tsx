@@ -147,12 +147,6 @@ export default function NosotrosPage() {
               <p className="text-sm text-[#5B6570] leading-relaxed">
                 Consolidarnos como el contratista de referencia en Colombia para constructoras, desarrolladores inmobiliarios e industrias en soluciones integradas de ingeniería de gas y obras civiles, reconocidos por nuestro cumplimiento técnico y cero incidentes operacionales.
               </p>
-              <div className="mt-3">
-                <ClientConfirmationBadge
-                  label="Texto de visión sujeto a aprobación final del cliente"
-                  variant="banner"
-                />
-              </div>
             </div>
           </div>
 
@@ -268,7 +262,7 @@ export default function NosotrosPage() {
                   Preguntas Frecuentes
                 </span>
                 <span className="text-xs text-[#5B6570] mt-1 block">
-                  Respuestas sobre certificación Vanti, procesos y cotizaciones.
+                  Respuestas sobre certificación SENA, registro SIC, procesos y cotizaciones.
                 </span>
               </Link>
 

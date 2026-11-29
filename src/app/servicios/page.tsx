@@ -17,9 +17,9 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Instalaciones y Reparaciones de Gas Natural en Bogotá | Servicios COLFGAS',
+  title: 'Servicios de Redes de Gas Natural',
   description:
-    '¿Necesitas una red de gas para una vivienda o una industria? Instalaciones de gas natural, reparaciones de gas y mantenimiento en Bogotá y alrededores con técnicos certificados por Vanti.',
+    'Instalaciones, puntos adicionales, reparaciones, mantenimientos y trámites para redes fijas de gas natural. Técnicos certificados por el SENA.',
   alternates: {
     canonical: '/servicios',
   },
@@ -35,7 +35,7 @@ const FAQS_SERVICIOS: FaqItem[] = [
   {
     question: '¿Qué estándares técnicos y de calidad rigen sus obras?',
     answer:
-      'Nuestras obras se ejecutan bajo rigurosos estándares de calidad, seguridad y precisión técnica, cumpliendo las directrices y especificaciones de Vanti para edificaciones residenciales, comerciales e industriales.',
+      'Nuestras obras se ejecutan bajo criterios de calidad, seguridad y precisión técnica por técnicos certificados por el SENA para edificaciones residenciales, comerciales e industriales.',
     category: 'Calidad y Seguridad',
   },
   {
@@ -97,7 +97,7 @@ export default function ServiciosPage() {
                 Instalaciones de Gas Natural, Reparaciones y Redes en Bogotá
               </h1>
               <p className="text-base sm:text-lg text-[#5B6570] leading-relaxed">
-                ¿Necesitas una red de gas para una vivienda o una industria? En <strong>COLFGAS</strong> contamos con <strong>técnicos en gas natural e instaladores certificados por Vanti</strong>. Diseñamos, construimos, reparamos y mantenemos tus redes con pruebas de hermeticidad garantizadas en Bogotá y municipios aledaños.
+                ¿Necesitas una red de gas para una vivienda, comercio o industria? En <strong>COLFGAS</strong> (técnicos certificados por el SENA) realizamos instalaciones, puntos adicionales, reparaciones, mantenimientos y trámites con pruebas de hermeticidad (control de fugas).
               </p>
 
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -247,7 +247,7 @@ export default function ServiciosPage() {
                 Instalaciones de Tuberías y Baterías de Medición
               </h2>
               <p className="text-sm text-[#5B6570] mt-1">
-                Fichas visuales de componentes reales de redes fijas ejecutadas bajo estándares de Vanti.
+                Fichas visuales de componentes reales de redes fijas de gas natural.
               </p>
             </div>
 

@@ -3,12 +3,12 @@
  * COLFGAS CONSTRUCCIONES S.A.S.
  *
  * DATOS CONFIRMADOS:
- * - Empresa certificada por Vanti.
+ * - Técnicos certificados por el SENA.
  * - Enfoque exclusivo: Redes de gas para construcciones residenciales e industriales.
  *   (NO ofrece gas para vehículos, estaciones de servicio, conversión ni automotores).
  * - Servicios: Construcción, instalación y mantenimiento de redes de gas.
  * - WhatsApp y teléfono: 320 827 1724 (https://wa.me/573208271724 / tel:+573208271724).
- * - Dirección: Calle 90 Sur # 4F-33 Este, Bogotá, Colombia.
+ * - Dirección: Calle 75 #105C-15, Bogotá, Colombia.
  * - Cualquier dato no confirmado formalmente se señala como [CONFIRMAR CON COLFGAS].
  */
 
@@ -43,7 +43,7 @@ export interface SolutionItem {
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'Residencial' | 'Industrial' | 'Obra Civil';
+  category: 'Residencial' | 'Industrial' | 'Obra Civil' | 'Mantenimiento';
   sectorLabel: string;
   location: string;
   scope: string;
@@ -64,13 +64,15 @@ export interface DifferentialItem {
 export const COMPANY_INFO = {
   legalName: 'COLFGAS CONSTRUCCIONES S.A.S.',
   tradeName: 'COLFGAS',
-  vantiCertification: 'Empresa certificada por Vanti',
-  vantiShortBadge: 'Certificado por Vanti',
-  slogan: 'Ingeniería, Construcción e Instalación de Redes de Gas Residencial e Industrial',
+  senaCertification: 'Técnicos certificados por el SENA',
+  sicCode: '900934610',
+  sicDisclaimer:
+    'Este registro no constituye una certificación de conformidad, garantía del servicio ni acreditación.',
+  slogan: 'Instalaciones de gas natural para viviendas, comercios e industrias',
   missionStatement:
-    'Empresa especializada en la construcción, instalación y mantenimiento de redes de gas natural y GLP para construcciones residenciales e industriales en Colombia, garantizando máxima seguridad técnica, calidad y respaldo profesional.',
+    'Empresa dedicada a instalaciones, puntos adicionales, reparaciones, mantenimientos, trámites y solicitudes para redes fijas de gas natural en viviendas, comercios e industrias, con técnicos certificados por el SENA.',
   focusDisclaimer:
-    'Especialistas en redes e instalaciones fijas de gas para construcciones residenciales e industriales. No ofrecemos servicios para gas vehicular, conversión de motores ni estaciones de servicio (GNCV).',
+    'Especialistas en redes e instalaciones fijas de gas para viviendas, comercios e industrias. No ofrecemos servicios para gas vehicular, conversión de motores ni estaciones de servicio (GNCV).',
   phoneDisplay: '320 827 1724',
   phoneValue: '+573208271724',
   phoneCallUrl: 'tel:+573208271724',
@@ -87,18 +89,18 @@ export const COMPANY_INFO = {
     display: '320 827 1724',
     url: 'https://wa.me/573208271724',
     defaultMessage:
-      'Hola, me comunico desde el sitio web de COLFGAS CONSTRUCCIONES S.A.S. Deseo solicitar asesoría o cotización para un proyecto de gas.',
+      'Hola, me comunico desde el sitio web de COLFGAS CONSTRUCCIONES S.A.S. Deseo solicitar asesoría o cotización para un servicio de gas natural.',
     isConfirmed: true,
   },
-  address: 'Calle 90 Sur # 4F-33 Este, Bogotá, Colombia',
+  contactAddress: 'Calle 75 #105C-15, Bogotá, Colombia',
+  address: 'Calle 75 #105C-15, Bogotá, Colombia',
   isAddressConfirmed: true,
-  addressDetails: 'Sede Principal: Calle 90 Sur # 4F-33 Este, Bogotá, Colombia',
+  addressDetails: 'Dirección de contacto: Calle 75 #105C-15, Bogotá, Colombia',
   googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Calle+90+Sur+%23+4F-33+Este%2C+Bogot%C3%A1%2C+Colombia',
-  coverageArea:
-    '',
+    'https://www.google.com/maps/search/?api=1&query=Calle+75+%23105C-15%2C+Bogot%C3%A1%2C+Colombia',
+  coverageArea: '[CONFIRMAR COBERTURA EXACTA CON COLFGAS]',
   hours: '[CONFIRMAR HORARIO EXACTO CON COLFGAS]',
-  email: '[CONFIRMAR CON COLFGAS: Correo oficial]',
+  email: 'colfgas@gmail.com',
   socialMedia: {
     facebook: 'https://www.facebook.com/p/Colfgas-Construcciones-SAS-100066587345532/',
     isFacebookConfirmed: true,
@@ -107,11 +109,10 @@ export const COMPANY_INFO = {
 
 export const SITE_METADATA = {
   siteName: 'COLFGAS CONSTRUCCIONES S.A.S.',
-  defaultTitle:
-    'Instalaciones y Reparaciones de Gas Natural en Bogotá | Técnicos Certificados Vanti',
+  defaultTitle: 'Instalaciones de Gas Natural | COLFGAS',
   titleTemplate: '%s | COLFGAS CONSTRUCCIONES S.A.S.',
   defaultDescription:
-    '¿Necesitas una red de gas para una vivienda o una industria? En COLFGAS ofrecemos instalaciones de gas natural, reparaciones de gas y mantenimiento en Bogotá y alrededores con técnicos certificados por Vanti.',
+    'Instalaciones, puntos adicionales, reparaciones, mantenimientos y trámites para redes fijas de gas natural. Técnicos certificados por el SENA.',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL &&
     !process.env.NEXT_PUBLIC_SITE_URL.includes('localhost')
       ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
@@ -175,61 +176,61 @@ export const SERVICES_CATALOG: ServiceItem[] = [
   {
     id: 'construccion-redes',
     slug: 'construccion',
-    title: 'Construcción de Redes de Gas Natural',
-    shortTitle: 'Construcción de Redes',
+    title: 'Instalaciones Internas y Puntos Adicionales',
+    shortTitle: 'Instalaciones y Puntos',
     sector: 'ambos',
     summary:
-      'Construcción especializada de redes matrices subterráneas, acometidas principales y montantes verticales en Bogotá y alrededores para proyectos habitacionales y plantas industriales.',
+      'Instalación interna residencial, instalación interna comercial, instalación industrial y habilitación de punto adicional para equipos a gas.',
     description:
-      '¿Inicias un proyecto de construcción en Bogotá o la Sabana? Diseñamos y construimos redes matrices de gas natural con materiales de máxima resistencia (PEAD y acero). Coordinamos acometidas principales y montantes para que tu obra reciba la aprobación y conexión de Vanti a tiempo y sin demoras.',
+      'Ejecutamos instalaciones de redes fijas de gas natural para viviendas, comercios e industrias con técnicos certificados por el SENA, incluyendo tendido de tuberías, centros de medición y puntos adicionales.',
     features: [
-      'Construcción de redes matrices en polietileno (PEAD) y acero certificado',
-      'Trazado y canalización ágil de acometidas desde la red pública de distribución',
-      'Montantes verticales estructurados para edificios residenciales e industriales',
-      'Obras civiles complementarias: zanjado técnico, cruces y reposición de acabados',
-      'Aprobación garantizada y cumplimiento estricto de lineamientos Vanti',
+      'Instalación interna residencial para casas y apartamentos',
+      'Instalación interna comercial para locales y cocinas',
+      'Instalación industrial para procesos térmicos y calderas',
+      'Habilitación de punto adicional para estufas o calentadores',
+      'Montaje de tuberías fijas y centros de medición',
     ],
-    normativa: 'Residencial e Industrial',
+    normativa: 'Técnicos Certificados SENA',
     iconName: 'Building2',
   },
   {
     id: 'instalacion-redes',
     slug: 'instalacion',
-    title: 'Instalaciones de Gas Natural Certificadas',
-    shortTitle: 'Instalaciones Gas Natural',
+    title: 'Mantenimiento de Redes y Calentadores',
+    shortTitle: 'Mantenimiento',
     sector: 'ambos',
     summary:
-      'Instaladores de gas certificados para redes internas, centros de medición y conexión técnica de gasodomésticos en viviendas, comercios e industrias en Bogotá.',
+      'Mantenimiento de redes de gas natural y mantenimiento de calentadores para un funcionamiento seguro en hogares, comercios e industrias.',
     description:
-      'Pon la instalación de gas natural de tu inmueble en manos de instaladores certificados. Realizamos el tendido de tuberías homologadas (PE-AL-PE, cobre y acero al carbono), montaje de baterías de medidores unificados y puntos seguros para estufas, calentadores, hornos y calderas con pruebas de hermeticidad certificadas para garantizar cero fugas.',
+      'Realizamos mantenimiento preventivo y correctivo en redes fijas de gas natural y calentadores, revisando uniones, válvulas y presión de trabajo con técnicos certificados por el SENA.',
     features: [
-      'Instalación de redes internas empotradas y a la vista con materiales certificados',
-      'Montaje de gabinetes y centros de medición unificados para copropiedades',
-      'Instalación de estaciones de regulación (ERM) para media y baja presión',
-      'Conexión y servicio técnico para puntos de gasodomésticos en Bogotá',
-      'Pruebas de hermeticidad con manómetros certificados para habilitación inmediata',
+      'Mantenimiento de redes fijas de gas natural',
+      'Mantenimiento de calentadores a gas',
+      'Inspección de válvulas de corte y reguladores',
+      'Pruebas de hermeticidad (verificación de ausencia de fugas)',
+      'Adecuación técnica de ventilación y conexiones',
     ],
-    normativa: 'Vivienda y Comercio',
+    normativa: 'Vivienda, Comercio e Industria',
     iconName: 'Wrench',
   },
   {
     id: 'mantenimiento-redes',
     slug: 'mantenimiento',
-    title: 'Reparaciones y Mantenimiento de Gas Natural',
-    shortTitle: 'Reparaciones de Gas',
+    title: 'Reparaciones, Revisión de 5 Años y Trámites',
+    shortTitle: 'Reparaciones y Trámites',
     sector: 'ambos',
     summary:
-      'Servicio técnico y reparaciones de gas en Bogotá y municipios aledaños. Detección rápida de fugas, adecuación técnica y pruebas de hermeticidad con técnicos de gas certificados.',
+      'Reparaciones en redes de gas, preparación para revisión obligatoria de cinco años, trámites y solicitudes asociadas a redes fijas.',
     description:
-      '¿Problemas de fuga, olor a gas, baja presión o suspensión del servicio? Nuestro equipo de técnicos en gas natural atiende reparaciones de gas urgentes y mantenimiento preventivo en Bogotá y municipios vecinos. Diagnosticamos con equipos de alta precisión y dejamos tu red 100% segura y lista para inspección.',
+      'Atendemos reparaciones de fugas o fallas en tuberías, alistamiento para la revisión obligatoria de cinco años y acompañamiento en trámites y solicitudes de redes de gas natural.',
     features: [
-      'Reparación urgente de fugas y pruebas de hermeticidad manométricas',
-      'Mantenimiento preventivo en estaciones de regulación, medidores y tuberías',
-      'Sustitución inmediata de válvulas de corte, reguladores y accesorios desgastados',
-      'Servicio técnico para revisión y adecuación de puntos de gasodomésticos en Bogotá',
-      'Preparación integral de instalaciones para certificación y reconexión ante Vanti',
+      'Reparaciones de tuberías y detección de fugas de gas',
+      'Alistamiento para la revisión obligatoria de cinco años',
+      'Gestión de trámites y solicitudes para redes fijas',
+      'Sustitución de reguladores, llaves de paso y accesorios',
+      'Verificación de presión estática con manómetro',
     ],
-    normativa: 'Inspección y Mantenimiento',
+    normativa: 'Inspección y Trámites',
     iconName: 'ShieldCheck',
   },
 ];
@@ -239,19 +240,19 @@ export const SERVICES_CATALOG: ServiceItem[] = [
  */
 export const RESIDENTIAL_SOLUTION: SolutionItem = {
   id: 'solucion-residencial',
-  title: 'Instalaciones de Gas Residencial en Bogotá y Alrededores',
-  subtitle: 'Edificios multifamiliares, torres de apartamentos y conjuntos residenciales en Bogotá y la Sabana',
+  title: 'Instalaciones de Gas Residencial y Comercial',
+  subtitle: 'Instalación interna residencial, comercial, puntos adicionales y revisión de cinco años',
   description:
-    '¿Estás desarrollando un proyecto de vivienda o necesitas adecuar la red de gas de una copropiedad? En COLFGAS construimos e instalamos redes de gas seguras, montantes verticales y centros de medición con aprobación asegurada ante Vanti. Te garantizamos cero fugas, entregas a tiempo y tranquilidad absoluta para cada hogar.',
+    'Ejecutamos instalaciones internas residenciales y comerciales, puntos adicionales, mantenimiento de calentadores, reparaciones y alistamiento para la revisión obligatoria de cinco años con técnicos certificados por el SENA.',
   scopeItems: [
-    'Acometidas desde la red pública hasta el límite de la copropiedad',
-    'Baterías y centros de medición unificados con cerraduras reglamentarias',
-    'Montantes verticales canalizadas por ductos técnicos exclusivos',
-    'Redes internas en tubería PE-AL-PE y cobre para estufas y calentadores',
-    'Cálculo y adecuación de ventilaciones reglamentarias de recintos',
-    'Pruebas de hermeticidad certificadas previas al suministro',
+    'Instalación interna residencial y comercial en redes fijas de gas natural',
+    'Adecuación de punto adicional para estufas, hornos o calentadores',
+    'Alistamiento técnico para la revisión obligatoria de cinco años',
+    'Mantenimiento de calentadores y revisión de ventilaciones',
+    'Pruebas de hermeticidad (verificación de que no existan fugas)',
+    'Trámites y solicitudes para redes internas de gas',
   ],
-  normativa: 'Estándares Técnicos Vanti',
+  normativa: 'Técnicos Certificados SENA',
   iconName: 'Home',
   imageSrc: '/images/galeria/gran-banco-de-medidores-de-gas.webp',
   imageAlt: 'Batería centralizada de medidores de gas natural en gabinete técnico para edificación residencial',
@@ -260,19 +261,19 @@ export const RESIDENTIAL_SOLUTION: SolutionItem = {
 
 export const INDUSTRIAL_SOLUTION: SolutionItem = {
   id: 'solucion-industrial',
-  title: 'Redes de Gas e Instalaciones Industriales en Bogotá y Sabana',
-  subtitle: 'Plantas de producción, fábricas, calderas, hornos y centros comerciales',
+  title: 'Instalaciones de Gas Industrial',
+  subtitle: 'Líneas de suministro y mantenimiento de redes para plantas y comercios',
   description:
-    'Mantén tu operación industrial produciendo sin interrupciones ni riesgos. Diseñamos e instalamos líneas de suministro de gas de alto flujo en acero soldado y polietileno PEAD con estaciones de regulación ERM. Instaladores de gas certificados para garantizar potencia constante, máxima eficiencia y seguridad en Bogotá y parques industriales aledaños.',
+    'Realizamos instalaciones industriales de gas natural, tendido de tuberías fijas, reparaciones y mantenimiento de redes con técnicos certificados por el SENA.',
   scopeItems: [
-    'Líneas de suministro en acero al carbón soldado y polietileno PEAD',
-    'Montaje de Estaciones de Regulación y Medición (ERM) primaria y secundaria',
-    'Trenes de gas con electroválvulas y sistemas de corte automático OPSO',
-    'Conexión técnica para alimentación de calderas de vapor, hornos y secadores',
-    'Integración de sensores de detección de mezclas explosivas y parada de emergencia',
-    'Ensayos no destructivos e inspección técnica de uniones soldadas',
+    'Instalación industrial de redes fijas de gas natural',
+    'Líneas de suministro en acero soldado y polietileno PEAD',
+    'Estaciones de regulación y medición (control de presión y consumo)',
+    'Conexión técnica para calderas, hornos y equipos industriales',
+    'Reparaciones y mantenimiento preventivo de redes industriales',
+    'Pruebas de hermeticidad y verificación de uniones',
   ],
-  normativa: 'Ingeniería y Seguridad Industrial',
+  normativa: 'Técnicos Certificados SENA',
   iconName: 'Factory',
   imageSrc: '/images/galeria/corredor-de-obra-con-tuberias-amarillas.webp',
   imageAlt: 'Tendido de tuberías de gas en corredor técnico de obra para sector industrial y comercial',
@@ -280,89 +281,85 @@ export const INDUSTRIAL_SOLUTION: SolutionItem = {
 };
 
 /**
- * PROYECTOS: Esquemas representativos provisionales
- * (No se presentan fotografías de archivo como obras reales de COLFGAS)
+ * PROYECTOS: Fotografías documentales reales entregadas para el sitio
+ * (No se inventan ubicaciones, alcances, resultados ni nombres de proyectos)
  */
 export const PROJECTS_GALLERY: ProjectItem[] = [
   {
     id: 'proyecto-1',
-    title: 'Red Matriz y Centros de Medición para Edificio Residencial Multifamiliar',
+    title: 'Medidores y Red Interna Residencial',
     category: 'Residencial',
-    sectorLabel: 'Sector Residencial Multifamiliar',
-    location: 'Bogotá D.C. [CONFIRMAR CON COLFGAS]',
-    scope: 'Construcción de acometida, montantes verticales y batería centralizada de medidores',
+    sectorLabel: 'Sector Residencial',
+    location: 'Instalación interna y medidores',
+    scope: 'Instalación de batería centralizada de medidores y tuberías de distribución en red fija',
     description:
-      'Registro técnico documental de instalación de gas natural para unidades de vivienda multifamiliar, con pruebas de hermeticidad y máxima seguridad operativa.',
+      'Montaje de centros de medición residenciales con reguladores individuales y válvulas de corte.',
     isPlaceholder: false,
-    confirmationDetails:
-      'Ilustración técnica: Batería centralizada de medidores y red matriz residencial',
-    imageSrc: '/images/proyectos/proyecto-residencial-multifamiliar.jpg',
-    imageAlt: 'Batería centralizada de medidores de gas natural en gabinete técnico residencial',
+    confirmationDetails: 'Instalación interna y centros de medición',
+    imageSrc: '/images/galeria/gran-banco-de-medidores-de-gas.webp',
+    imageAlt: 'Batería centralizada de medidores de gas natural instalada en gabinete técnico residencial',
   },
   {
     id: 'proyecto-2',
-    title: 'Línea de Suministro y Estación ERM para Planta Industrial',
+    title: 'Tendido de Colectores y Líneas de Gas',
     category: 'Industrial',
-    sectorLabel: 'Sector Industrial de Manufactura',
-    location: 'Cundinamarca [CONFIRMAR CON COLFGAS]',
-    scope: 'Tendido de tubería de acero soldado, estación de regulación ERM y tren de gas para calderas',
+    sectorLabel: 'Sector Comercial e Industrial',
+    location: 'Líneas y colectores',
+    scope: 'Montaje de colectores, tuberías de distribución y válvulas de control en obra',
     description:
-      'Registro técnico de suministro de gas en media presión para procesos térmicos industriales continuos con sistemas automáticos de seguridad.',
+      'Montaje de colectores y líneas de suministro fijo para instalaciones comerciales e industriales.',
     isPlaceholder: false,
-    confirmationDetails:
-      'Ilustración técnica: Estación ERM y tren de regulación para planta industrial',
-    imageSrc: '/images/proyectos/proyecto-industrial-erm.jpg',
-    imageAlt: 'Estación de regulación y medición ERM para planta industrial de manufactura',
+    confirmationDetails: 'Tendido de líneas y colectores',
+    imageSrc: '/images/galeria/colectores-de-gas-en-obra.webp',
+    imageAlt: 'Montaje de colectores y tuberías fijas de gas natural en obra',
   },
   {
     id: 'proyecto-3',
-    title: 'Mantenimiento Preventivo y Pruebas de Hermeticidad en Red de Gas',
-    category: 'Residencial',
-    sectorLabel: 'Sector Habitacional / Mantenimiento',
-    location: 'Bogotá D.C. [CONFIRMAR CON COLFGAS]',
-    scope: 'Inspección de estanqueidad, recambio de reguladores y adecuación técnica',
+    title: 'Mantenimiento e Inspección de Redes',
+    category: 'Mantenimiento',
+    sectorLabel: 'Mantenimiento e Inspección',
+    location: 'Revisión técnica de redes',
+    scope: 'Revisión técnica de uniones, válvulas y pruebas de hermeticidad en tubería fija',
     description:
-      'Protocolo técnico de verificación de presión estática con manómetro certificado para garantizar cero fugas y habilitación del servicio.',
+      'Inspección y ajuste de tuberías para verificar el funcionamiento seguro de la red y ausencia de fugas.',
     isPlaceholder: false,
-    confirmationDetails:
-      'Ilustración técnica: Verificación con manómetro certificado y pruebas de estanqueidad',
-    imageSrc: '/images/proyectos/proyecto-mantenimiento-hermeticidad.jpg',
-    imageAlt: 'Técnico calificado realizando inspección y prueba de hermeticidad en tuberías de gas',
+    confirmationDetails: 'Mantenimiento y pruebas de hermeticidad',
+    imageSrc: '/images/galeria/tecnico-revisando-tuberias-de-gas.webp',
+    imageAlt: 'Técnico certificado realizando inspección y mantenimiento en tuberías de gas natural',
   },
 ];
 
 /**
  * POR QUÉ ELEGIRNOS:
  * Basado estrictamente en datos confirmados.
- * No inventar años de experiencia, clientes ni garantías ficticias.
  */
 export const WHY_CHOOSE_US: DifferentialItem[] = [
   {
-    title: 'Empresa Certificada por Vanti',
+    title: 'Técnicos Certificados por el SENA',
     description:
-      'Tu proyecto respaldado por instaladores de gas certificados. Garantizamos cumplimiento técnico y aprobación ágil ante la distribuidora de gas, sin trámites engorrosos ni retrasos en tu obra.',
-    badge: 'Respaldo Oficial',
+      'Nuestro personal técnico cuenta con certificación del SENA para ejecutar instalaciones, reparaciones y mantenimientos de redes fijas de gas natural.',
+    badge: 'Personal Calificado',
     iconName: 'ShieldCheck',
   },
   {
-    title: 'Cobertura Rápida en Bogotá y Alrededores',
+    title: 'Portafolio Integral en Redes Fijas',
     description:
-      'Atención prioritaria y oportuna en todas las localidades de Bogotá y municipios aledaños de la Sabana (Soacha, Chía, Cajicá, Funza, Mosquera, Madrid). Técnicos de gas disponibles para asesorarte en obra.',
-    badge: 'Bogotá y Sabana',
+      'Atendemos instalación interna residencial, comercial e industrial, puntos adicionales, mantenimiento de calentadores, revisión de cinco años y trámites.',
+    badge: 'Vivienda, Comercio e Industria',
     iconName: 'Building2',
   },
   {
-    title: 'Instalaciones y Reparaciones 100% Seguras',
+    title: 'Pruebas de Hermeticidad y Seguridad',
     description:
-      'Cero fugas, cero riesgos. Cada instalación de gas natural y reparación se entrega con pruebas de hermeticidad con manómetros certificados para garantizar máxima tranquilidad y habilitación inmediata.',
-    badge: 'Cero Fugas',
+      'Verificamos las uniones y la presión de las tuberías mediante pruebas de hermeticidad (control de fugas) antes de poner en servicio la red.',
+    badge: 'Control Técnico',
     iconName: 'CheckCircle2',
   },
   {
-    title: 'Cotización Clara y Asesoría Técnica Directa',
+    title: 'Atención Directa por Teléfono y WhatsApp',
     description:
-      'Habla directamente con técnicos en gas natural e ingenieros. Te entregamos presupuestos claros, detallados y sin sobrecostos para proyectos de vivienda e industria.',
-    badge: 'Sin Intermediarios',
+      'Comunícate directamente con nuestro equipo a través de la página de Contacto o mediante el formulario del sitio para solicitar asesoría o cotización.',
+    badge: 'Contacto Directo',
     iconName: 'Wrench',
   },
 ];
@@ -375,46 +372,40 @@ export const DIFFERENTIALS = WHY_CHOOSE_US;
  */
 export const FAQS_LANDING = [
   {
-    question: '¿COLFGAS cuenta con certificación oficial para trabajar con gas?',
+    question: '¿Quiénes realizan las instalaciones y mantenimientos en COLFGAS?',
     answer:
-      'Sí. COLFGAS CONSTRUCCIONES S.A.S. es una Empresa certificada por Vanti, lo que avala nuestra competencia técnica para la construcción, instalación y mantenimiento de redes de gas natural conforme a las directrices de la distribuidora.',
-    category: 'Certificación Vanti',
+      'Los trabajos de instalación, reparación y mantenimiento son ejecutados por técnicos certificados por el SENA.',
+    category: 'Certificación SENA',
   },
   {
-    question: '¿Qué servicios ofrece COLFGAS?',
+    question: '¿Qué servicios ofrece COLFGAS para redes de gas natural?',
     answer:
-      'Ofrecemos tres líneas principales de servicio: Construcción de redes de gas (matrices y acometidas), Instalación de redes de gas (montantes, centros de medición y redes internas) y Mantenimiento técnico de redes (detección de fugas, adecuaciones y pruebas de hermeticidad).',
+      'Ofrecemos instalación interna residencial, instalación interna comercial, instalación industrial, punto adicional, revisión obligatoria de cinco años, mantenimiento de calentadores, mantenimiento de redes, reparaciones, trámites y solicitudes.',
     category: 'Servicios',
+  },
+  {
+    question: '¿Qué significa el Código SIC de registro 900934610?',
+    answer:
+      'Código SIC de registro: 900934610 (alcance residencial y comercial). Este registro no constituye una certificación de conformidad, garantía del servicio ni acreditación.',
+    category: 'Registro SIC',
   },
   {
     question: '¿Prestan servicios para gas vehicular o conversión de motores?',
     answer:
-      'No. COLFGAS trabaja exclusivamente con redes de gas para construcciones residenciales e industriales. No prestamos servicios relacionados con gas vehicular (GNCV), conversión de automotores ni estaciones de servicio.',
+      'No. COLFGAS trabaja exclusivamente con redes fijas de gas natural para viviendas, comercios e industrias. No prestamos servicios para gas vehicular (GNCV) ni estaciones de servicio.',
     category: 'Alcance Operativo',
   },
   {
-    question: '¿En qué sectores aplican sus soluciones?',
+    question: '¿Cómo puedo solicitar una cotización o servicio?',
     answer:
-      'Atendemos el sector residencial (edificios de vivienda, conjuntos multifamiliares y proyectos habitacionales) y el sector industrial (plantas de producción, calderas, hornos y centros comerciales).',
-    category: 'Sectores',
-  },
-  {
-    question: '¿Cómo puedo solicitar una cotización o asesoría técnica?',
-    answer:
-      'Puedes comunicarte directamente a través de nuestra página de contacto oficial, donde nuestro equipo atenderá tu requerimiento y coordinará la revisión de tu proyecto.',
+      'Puedes llenar el formulario en nuestra página de Contacto, o comunicarte desde allí mediante nuestros botones de llamada telefónica y WhatsApp.',
     category: 'Contacto',
   },
   {
-    question: '¿Cuál es la dirección de la sede de COLFGAS?',
+    question: '¿Cuál es la dirección de contacto de COLFGAS?',
     answer:
-      'Nuestra sede principal está ubicada en la Calle 90 Sur # 4F-33 Este, Bogotá, Colombia.',
+      'La dirección de contacto informada por el cliente es Calle 75 #105C-15, Bogotá, Colombia.',
     category: 'Ubicación',
-  },
-  {
-    question: '¿Cuál es la cobertura para instalaciones y reparaciones de gas?',
-    answer:
-      'Nuestra sede principal está en Bogotá y cubrimos proyectos residenciales e industriales en toda la capital y municipios aledaños de la Sabana (como Soacha, Chía, Cajicá, Funza, Mosquera, Madrid, entre otros). [CONFIRMAR CON COLFGAS alcance detallado de horarios y municipios adicionales].',
-    category: 'Cobertura',
   },
 ];
 
@@ -423,42 +414,42 @@ export const FAQS_LANDING = [
  */
 export const CLIENT_VALIDATION_CHECKLIST = [
   {
-    id: 'certificacion-vanti',
-    label: 'Certificación por Vanti',
-    description: 'Confirmado por el cliente: Empresa certificada por Vanti.',
+    id: 'certificacion-sena',
+    label: 'Técnicos certificados por el SENA',
+    description: 'Confirmado por el cliente: los técnicos son certificados por el SENA.',
+    status: 'Confirmado',
+  },
+  {
+    id: 'registro-sic',
+    label: 'Código SIC de registro: 900934610',
+    description:
+      'Alcance residencial/comercial. Este registro no constituye una certificación de conformidad, garantía del servicio ni acreditación.',
     status: 'Confirmado',
   },
   {
     id: 'enfoque-sin-vehiculos',
     label: 'Enfoque exclusivo sin gas vehicular',
     description:
-      'Confirmado: Trabaja con gas para construcciones residenciales e industriales. No ofrece gas para vehículos.',
+      'Confirmado: Trabaja con redes fijas de gas natural para viviendas, comercios e industrias. No ofrece gas para vehículos.',
     status: 'Confirmado',
   },
   {
     id: 'servicios-principales',
     label: 'Servicios ofrecidos',
     description:
-      'Confirmado: Construcción e instalación de redes de gas y mantenimiento.',
+      'Instalaciones internas residenciales, comerciales e industriales, punto adicional, revisión de cinco años, mantenimiento de calentadores, reparaciones, mantenimiento de redes y trámites.',
     status: 'Confirmado',
   },
   {
     id: 'telefono-whatsapp',
     label: 'WhatsApp y teléfono de contacto',
-    description: 'Confirmado: 320 827 1724.',
+    description: 'Confirmado: atención por llamada y WhatsApp en /contacto.',
     status: 'Confirmado',
   },
   {
-    id: 'direccion-oficial',
-    label: 'Dirección física oficial',
-    description: 'Confirmado: Calle 90 Sur # 4F-33 Este, Bogotá, Colombia.',
-    status: 'Confirmado',
-  },
-  {
-    id: 'cobertura-exacta',
-    label: 'Cobertura geográfica y horarios de atención',
-    description:
-      'Comunícate con COLFGAS para confirmar la cobertura y disponibilidad de atención para tu proyecto.',
+    id: 'direccion-contacto',
+    label: 'Dirección de contacto y sede',
+    description: 'Confirmado: Calle 75 #105C-15, Bogotá, Colombia.',
     status: 'Confirmado',
   },
 ];

@@ -20,7 +20,7 @@ import { COMPANY_INFO } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Gas Residencial y Multifamiliar | Redes Internas y Matrices',
   description:
-    'Ingeniería, construcción e instalación de redes de gas natural para conjuntos residenciales y edificios multifamiliares en Colombia. Empresa certificada por Vanti. Diseño y montaje seguro para edificaciones multifamiliares.',
+    'Instalación interna residencial y comercial, punto adicional, revisión obligatoria de cinco años y mantenimiento de calentadores con técnicos certificados por el SENA.',
   alternates: {
     canonical: '/servicios/gas-residencial',
   },
@@ -129,7 +129,7 @@ export default function GasResidencialPage() {
               </h1>
 
               <p className="text-base sm:text-lg text-[#5B6570] leading-relaxed">
-                ¿Necesitas una red de gas para una vivienda o una edificación residencial? En <strong>COLFGAS</strong> construimos e instalamos redes matrices, montantes verticales, baterías de medidores y puntos para gasodomésticos en Bogotá y alrededores. Proyectos homologados ante Vanti con pruebas de hermeticidad garantizadas y cero demoras.
+                ¿Necesitas una red de gas para una vivienda o un edificio? En <strong>COLFGAS</strong> construimos e instalamos tuberías principales, conductos verticales (montantes), baterías de medidores y puntos para equipos a gas, con pruebas de hermeticidad (verificación de ausencia de fugas).
               </p>
 
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -209,7 +209,7 @@ export default function GasResidencialPage() {
                 Componentes de la Red Residencial de Gas
               </h2>
               <p className="text-sm sm:text-base text-[#5B6570] mt-2">
-                Cada elemento de la instalación es planificado conforme a rigurosos estándares de seguridad y las directrices de Vanti.
+                Cada elemento de la instalación es planificado conforme a criterios de seguridad por técnicos certificados por el SENA.
               </p>
             </div>
 
@@ -268,9 +268,9 @@ export default function GasResidencialPage() {
                 <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#287A1C] flex items-center justify-center mb-4">
                   <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold text-[#263238] mb-2">Certificación por Vanti</h3>
+                <h3 className="text-lg font-bold text-[#263238] mb-2">Técnicos Certificados por el SENA</h3>
                 <p className="text-xs sm:text-sm text-[#5B6570] leading-relaxed">
-                  Toda la obra se ejecuta cumpliendo los requerimientos de la distribuidora para facilitar la inspección y habilitación sin contratiempos.
+                  Nuestro personal técnico está certificado por el SENA para realizar instalaciones internas, puntos adicionales y mantenimientos de forma segura.
                 </p>
               </div>
             </div>
@@ -336,7 +336,7 @@ export default function GasResidencialPage() {
                     Gabinete en Sótano
                   </h3>
                   <p className="text-xs text-[#5B6570] mt-1 line-clamp-2">
-                    Diseño modular protegido y señalizado según especificaciones técnicas de Vanti.
+                    Diseño modular protegido y señalizado para instalaciones residenciales y comerciales.
                   </p>
                 </div>
               </div>
@@ -468,7 +468,7 @@ export default function GasResidencialPage() {
               ¿Vas a iniciar una obra residencial o multifamiliar?
             </h2>
             <p className="text-sm sm:text-base text-sky-100 max-w-2xl mx-auto">
-              Contáctanos para revisar planos hidráulicos y cotizar la red de gas con el respaldo de una empresa certificada por Vanti.
+              Contáctanos para cotizar tu instalación interna, punto adicional o mantenimiento con técnicos certificados por el SENA.
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               <Link

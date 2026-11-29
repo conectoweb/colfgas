@@ -21,7 +21,7 @@ import { COMPANY_INFO } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Gas Industrial y Comercial | Redes de Media y Alta Presión',
   description:
-    'Ingeniería, montaje y canalización de redes de gas natural y GLP para plantas industriales y comercio en Colombia. Estaciones ERM, líneas en acero soldado y pruebas de hermeticidad. Empresa certificada por Vanti.',
+    'Instalaciones industriales de gas natural, tendido de tuberías fijas, reparaciones y mantenimiento de redes con técnicos certificados por el SENA.',
   alternates: {
     canonical: '/servicios/gas-industrial',
   },
@@ -259,9 +259,9 @@ export default function GasIndustrialPage() {
                 <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#287A1C] flex items-center justify-center mb-4">
                   <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold text-[#263238] mb-2">Certificación por Vanti</h3>
+                <h3 className="text-lg font-bold text-[#263238] mb-2">Técnicos Certificados por el SENA</h3>
                 <p className="text-xs sm:text-sm text-[#5B6570] leading-relaxed">
-                  Coordinación técnica con las especificaciones de la distribuidora para la conexión a red matriz y la entrega formal de la instalación.
+                  Ejecución por técnicos certificados por el SENA para montajes industriales, líneas de suministro fijo y pruebas de hermeticidad.
                 </p>
               </div>
 

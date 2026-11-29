@@ -71,8 +71,15 @@ export default function PoliticaPrivacidadPage() {
                 <strong className="text-[#263238]">Razón Social:</strong> {COMPANY_INFO.legalName}<br />
                 <strong className="text-[#263238]">Nombre Comercial:</strong> {COMPANY_INFO.tradeName}<br />
                 <strong className="text-[#263238]">Domicilio:</strong> {COMPANY_INFO.address}<br />
-                <strong className="text-[#263238]">Correo Electrónico de Contacto:</strong> {COMPANY_INFO.email} <ClientConfirmationBadge label="Confirmar Correo" /><br />
-                <strong className="text-[#263238]">Línea de Atención:</strong> {COMPANY_INFO.phones[0].display}
+                <strong className="text-[#263238]">Correo Electrónico de Contacto:</strong>{' '}
+                <a href={`mailto:${COMPANY_INFO.email}`} className="text-[#0066B3] underline hover:text-[#005291]">
+                  {COMPANY_INFO.email}
+                </a>
+                <br />
+                <strong className="text-[#263238]">Canal de Atención:</strong>{' '}
+                <Link href="/contacto" className="text-[#0066B3] underline hover:text-[#005291]">
+                  Página de Contacto
+                </Link>
               </p>
             </div>
 

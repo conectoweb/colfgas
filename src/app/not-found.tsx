@@ -36,13 +36,17 @@ export default function NotFound() {
         </div>
 
         <div className="mt-8 pt-6 border-t border-slate-100 text-xs text-[#5B6570]">
-          ¿Necesitas asistencia técnica inmediata? Llámanos al{' '}
+          ¿Necesitas asistencia técnica?{' '}
           <a
             href={`tel:${COMPANY_INFO.phones[0].value}`}
             className="font-bold text-[#0066B3] hover:underline"
           >
-            {COMPANY_INFO.phones[0].display}
-          </a>
+            Llamar por teléfono
+          </a>{' '}
+          o visitar{' '}
+          <Link href="/contacto" className="font-bold text-[#0066B3] hover:underline">
+            Contáctanos
+          </Link>
         </div>
       </div>
     </div>

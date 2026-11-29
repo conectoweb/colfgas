@@ -26,9 +26,9 @@ interface FaqItem {
 
 const ALL_FAQS: FaqItem[] = [
   {
-    question: '¿COLFGAS está formalmente certificada por Vanti?',
+    question: '¿Los técnicos de COLFGAS cuentan con certificación del SENA?',
     answer:
-      'Sí. COLFGAS CONSTRUCCIONES S.A.S. cuenta con la certificación oficial de Vanti como empresa calificada para la construcción, instalación y mantenimiento de redes de gas natural, lo que garantiza el cumplimiento de los procedimientos y estándares de la empresa distribuidora.',
+      'Sí. En COLFGAS CONSTRUCCIONES S.A.S. los técnicos son certificados por el SENA para ejecutar instalaciones, reparaciones y mantenimientos en redes fijas de gas natural. Además, la empresa cuenta con Código SIC de registro: 900934610 (alcance residencial y comercial; este registro no constituye una certificación de conformidad, garantía del servicio ni acreditación).',
     category: 'Certificación',
   },
   {
@@ -57,9 +57,9 @@ const ALL_FAQS: FaqItem[] = [
     category: 'Contacto y Cotización',
   },
   {
-    question: '¿Dónde está ubicada la sede principal de COLFGAS?',
+    question: '¿Dónde está ubicada la dirección de contacto de COLFGAS?',
     answer:
-      'Nuestra sede principal confirmada está ubicada en la Calle 90 Sur # 4F-33 Este, Bogotá, Colombia.',
+      'Nuestra dirección de contacto está ubicada en la Calle 75 #105C-15, Bogotá, Colombia.',
     category: 'Contacto y Cotización',
   },
   {
@@ -85,7 +85,7 @@ const ALL_FAQS: FaqItem[] = [
   {
     question: '¿Qué estándares de calidad y seguridad rigen los proyectos de COLFGAS?',
     answer:
-      'Nuestras obras se ejecutan bajo rigurosos estándares de seguridad técnica, ingeniería de alta precisión y las especificaciones técnicas homologadas por Vanti, garantizando una habilitación rápida y sin contratiempos.',
+      'Nuestras instalaciones se ejecutan con criterios de seguridad técnica y pruebas de hermeticidad (verificación de ausencia de fugas) por técnicos certificados por el SENA.',
     category: 'Calidad y Seguridad',
   },
   {
@@ -151,7 +151,7 @@ export default function PreguntasFrecuentesPage() {
           </h1>
 
           <p className="mt-3 text-base sm:text-lg text-[#5B6570] max-w-3xl leading-relaxed">
-            Información verificada y respuestas claras sobre nuestros servicios de redes de gas residencial e industrial, certificación Vanti, procesos y canales de contacto.
+            Información clara sobre nuestros servicios en redes fijas de gas natural, técnicos certificados por el SENA, registro SIC y canales de contacto.
           </p>
         </div>
       </section>
@@ -159,11 +159,11 @@ export default function PreguntasFrecuentesPage() {
       {/* Main Content */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Transparency & Disclaimer Box */}
-          <div className="mb-10 p-5 rounded-2xl bg-sky-50 border border-sky-200 text-[#263238] flex items-start gap-3.5">
-            <ShieldCheck className="w-6 h-6 text-[#0066B3] flex-shrink-0 mt-0.5" aria-hidden="true" />
+          {/* Verified Information Box */}
+          <div className="mb-10 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#263238] flex items-start gap-3.5">
+            <ShieldCheck className="w-6 h-6 text-[#287A1C] flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div className="text-xs sm:text-sm space-y-1">
-              <strong className="font-bold text-[#263238]">Transparencia y Veracidad:</strong> Las respuestas presentadas en esta sección se fundamentan exclusivamente en los datos confirmados de COLFGAS CONSTRUCCIONES S.A.S. Aquellos aspectos comerciales específicos están señalados con <span className="font-semibold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded text-[11px]">[CONFIRMAR CON COLFGAS]</span> para garantizar una comunicación 100% fidedigna.
+              <strong className="font-bold text-[#287A1C]">Información Verificada:</strong> Las respuestas presentadas en esta sección corresponden a los datos oficiales confirmados por COLFGAS CONSTRUCCIONES S.A.S.
             </div>
           </div>
 
@@ -246,7 +246,7 @@ export default function PreguntasFrecuentesPage() {
               ¿Tienes otra pregunta sobre tu proyecto de gas?
             </h3>
             <p className="text-sm text-[#5B6570] max-w-xl mx-auto">
-              Comunícate directamente con nuestros ingenieros y técnicos certificados. Te asesoramos en dimensionamiento técnico, reparaciones y cotizaciones para tu obra.
+              Comunícate con nuestro equipo para recibir orientación técnica y cotizaciones sobre redes fijas de gas.
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
               <Link

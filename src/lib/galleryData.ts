@@ -221,7 +221,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     "src": "/images/galeria/colfgas-medidores-instalacion.webp",
     "width": 1800,
     "height": 1350,
-    "alt": "Centro de medición unificado de gas natural ejecutado según especificaciones de Vanti",
+    "alt": "Centro de medición unificado de gas natural en red fija residencial",
     "caption": "Conjunto de medidores calibrados listos para habilitación del servicio.",
     "featuredIn": [
       "inicio",

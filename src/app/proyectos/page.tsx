@@ -6,7 +6,7 @@ import { ProjectsClient } from '@/components/ProjectsClient';
 export const metadata: Metadata = {
   title: 'Proyectos y Fichas Técnicas de Obra | COLFGAS CONSTRUCCIONES S.A.S.',
   description:
-    'Registro técnico y tipología de proyectos de redes de gas para los sectores residencial, multifamiliar e industrial de COLFGAS CONSTRUCCIONES S.A.S. Empresa certificada por Vanti.',
+    'Registro fotográfico y tipología de servicios de redes fijas de gas para los sectores residencial, comercial e industrial de COLFGAS CONSTRUCCIONES S.A.S.',
   alternates: {
     canonical: '/proyectos',
   },

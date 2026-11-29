@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   keywords: [
     'COLFGAS',
     'COLFGAS CONSTRUCCIONES SAS',
-    'empresa certificada por vanti',
+    'técnicos certificados por el sena',
     'redes de gas natural',
     'construccion de redes de gas',
     'instalacion de redes de gas',

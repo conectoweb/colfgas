@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Logo } from './Logo';
 import { COMPANY_INFO, NAV_LINKS, SERVICE_SUB_LINKS } from '@/lib/constants';
-import { MapPin, ExternalLink, ShieldCheck, ArrowRight, Facebook } from 'lucide-react';
+import { MapPin, ExternalLink, ShieldCheck, ArrowRight, Facebook, Phone, MessageCircle, Mail } from 'lucide-react';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -121,7 +121,7 @@ export function Footer() {
               {NAV_LINKS.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="hover:text-white transition-colors block py-0.5">
-                    {link.name}
+                    {link.href === '/nosotros' ? 'Sobre nosotros' : link.name}
                   </Link>
                 </li>
               ))}
@@ -171,23 +171,45 @@ export function Footer() {
                 </Link>
               </div>
 
+              <div className="pt-2 border-t border-slate-700/60 space-y-2">
+                <p className="text-slate-400 font-semibold flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
+                  <span>Teléfono y WhatsApp:</span>
+                </p>
+                <div className="flex flex-col gap-1.5">
+                  <a
+                    href={COMPANY_INFO.phoneCallUrl}
+                    className="inline-flex items-center gap-1.5 text-slate-100 hover:text-white font-semibold transition-colors"
+                  >
+                    <span>Llamar por teléfono</span>
+                  </a>
+                  <a
+                    href={COMPANY_INFO.whatsapp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Escribir por WhatsApp</span>
+                  </a>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white font-medium transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
+                    <span>{COMPANY_INFO.email}</span>
+                  </a>
+                </div>
+              </div>
+
               <div className="pt-2 border-t border-slate-700/60">
                 <p className="text-slate-400 font-semibold mb-1 flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
-                  <span>Sede Principal en Bogotá:</span>
+                  <span>Dirección de contacto:</span>
                 </p>
                 <p className="text-slate-200 leading-snug">
-                  {COMPANY_INFO.address}
+                  {COMPANY_INFO.contactAddress}
                 </p>
-                <a
-                  href={COMPANY_INFO.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 mt-1 transition-colors"
-                >
-                  <span>Abrir en Google Maps</span>
-                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                </a>
               </div>
             </div>
           </div>

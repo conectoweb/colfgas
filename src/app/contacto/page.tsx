@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { COMPANY_INFO } from '@/lib/constants';
 import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { ContactForm } from '@/components/ContactForm';
 import {
   Phone,
   MapPin,
@@ -19,9 +20,9 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Contáctanos | Técnicos de Gas Natural e Instaladores en Bogotá',
+  title: 'Contáctanos | Redes de Gas en Bogotá',
   description:
-    '¿Necesitas una red de gas para una vivienda o una industria? Contáctanos al 320 827 1724 o por WhatsApp. Instalaciones de gas natural, reparaciones y mantenimiento en Bogotá y alrededores con técnicos certificados por Vanti.',
+    'Comunícate con COLFGAS al 320 827 1724 o por WhatsApp para asesoría en redes fijas de gas residencial e industrial.',
   alternates: {
     canonical: '/contacto',
   },
@@ -57,34 +58,30 @@ export default function ContactoPage() {
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-[#287A1C] border border-emerald-300 mb-3">
             <Headphones className="w-3.5 h-3.5 text-[#287A1C]" aria-hidden="true" />
-            <span>Atención Rápida • Bogotá y Alrededores</span>
+            <span>Atención Directa • Redes Fijas de Gas Natural</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-normal text-[#263238] leading-tight max-w-4xl">
-            ¿Necesitas una Red de Gas para una Vivienda o una Industria?
+            Instalaciones de gas natural para viviendas, comercios e industrias
           </h1>
 
           <p className="mt-3 text-base sm:text-lg text-[#5B6570] max-w-3xl leading-relaxed">
-            Habla directamente con nuestros <strong>técnicos e instaladores de gas natural certificados por Vanti</strong>. Cotizamos tu proyecto de instalación, reparación de gas o mantenimiento en Bogotá y municipios de la Sabana sin intermediarios, con rapidez y total garantía de seguridad.
+            Solicita tu instalación, punto adicional, reparación, mantenimiento, revisión obligatoria de cinco años, mantenimiento de calentadores o trámite con nuestros <strong>técnicos certificados por el SENA</strong>.
           </p>
 
           {/* Micro indicadores de confianza en cabecera */}
           <div className="mt-6 pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-[#5B6570]">
             <div className="flex items-center gap-1.5 font-medium">
               <CheckCircle2 className="w-4 h-4 text-[#287A1C]" aria-hidden="true" />
-              <span>Empresa Certificada por Vanti</span>
+              <span>Técnicos Certificados por el SENA</span>
             </div>
             <div className="flex items-center gap-1.5 font-medium">
               <CheckCircle2 className="w-4 h-4 text-[#0066B3]" aria-hidden="true" />
-              <span>Instaladores de Gas Certificados</span>
+              <span>Teléfono y WhatsApp: 320 827 1724</span>
             </div>
             <div className="flex items-center gap-1.5 font-medium">
               <CheckCircle2 className="w-4 h-4 text-[#287A1C]" aria-hidden="true" />
-              <span>Pruebas de Hermeticidad Garantizadas</span>
-            </div>
-            <div className="flex items-center gap-1.5 font-medium">
-              <CheckCircle2 className="w-4 h-4 text-[#0066B3]" aria-hidden="true" />
-              <span>Cobertura en Bogotá y Municipios Vecinos</span>
+              <span>Código SIC de registro: 900934610 (residencial/comercial)</span>
             </div>
           </div>
         </div>
@@ -240,36 +237,39 @@ export default function ContactoPage() {
 
           </div>
 
-          {/* Sede y Ubicación Estratégica */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Formulario Propio de Solicitud de Servicio */}
+          <ContactForm />
+
+          {/* Dirección de Contacto e Información SIC */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-white text-[#0066B3] border border-slate-200 flex items-center justify-center flex-shrink-0 shadow-sm">
                 <MapPin className="w-6 h-6 text-[#0066B3]" aria-hidden="true" />
               </div>
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0066B3]">
-                  Sede Principal en Bogotá
+                  Dirección de Contacto
                 </span>
                 <h3 className="text-lg font-bold text-[#263238] mt-0.5">
-                  {COMPANY_INFO.address}
+                  {COMPANY_INFO.contactAddress}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5B6570] mt-1 max-w-xl leading-relaxed">
-                  Nuestra sede en Bogotá es el punto de coordinación logística para atender proyectos residenciales e industriales en toda la capital y los municipios de la Sabana.
+                <p className="text-xs sm:text-sm text-[#5B6570] mt-1 max-w-2xl leading-relaxed">
+                  Dirección informada para contacto y atención de solicitudes de servicios en redes fijas de gas natural. Correo electrónico:{' '}
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="font-semibold text-[#0066B3] hover:underline"
+                  >
+                    {COMPANY_INFO.email}
+                  </a>
+                  .
                 </p>
               </div>
             </div>
-
-            <div className="flex-shrink-0 w-full md:w-auto">
-              <a
-                href={COMPANY_INFO.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full md:w-auto inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-xs sm:text-sm font-bold text-[#263238] bg-white border border-slate-300 hover:bg-slate-100 shadow-sm transition-all"
-                aria-label="Abrir mapa de ubicación en Google Maps"
-              >
-                <span>Ver Ubicación en Google Maps</span>
-                <ExternalLink className="w-4 h-4 text-slate-500" aria-hidden="true" />
-              </a>
+            <div className="pt-3 border-t border-slate-200 text-xs text-[#263238]">
+              <p className="font-semibold">
+                Código SIC de registro: {COMPANY_INFO.sicCode} (alcance residencial y comercial)
+              </p>
+              <p className="text-[#5B6570] mt-0.5">{COMPANY_INFO.sicDisclaimer}</p>
             </div>
           </div>
 
@@ -364,7 +364,7 @@ export default function ContactoPage() {
                   </div>
                   <h3 className="font-bold text-[#263238] text-sm sm:text-base">Diagnóstico y Cotización Clara</h3>
                   <p className="mt-1.5 text-xs text-[#5B6570] leading-relaxed">
-                    Evaluamos requerimientos técnicos, diámetros y normativas aplicadas por Vanti. Te entregamos un presupuesto formal, detallado y sin sobrecostos.
+                    Evaluamos los requerimientos técnicos de tu red fija de gas natural y te entregamos un presupuesto claro antes de iniciar.
                   </p>
                 </div>
               </div>

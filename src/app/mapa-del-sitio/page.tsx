@@ -99,7 +99,7 @@ export default function MapaDelSitioPage() {
                     <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0066B3] transition-colors" />
                   </h3>
                   <p className="mt-2 text-xs text-[#5B6570] leading-relaxed">
-                    Propuesta de valor en redes de gas para viviendas e industrias, sección destacada de certificación Vanti y vitrina general.
+                    Propuesta de valor en redes fijas de gas para viviendas, comercios e industrias, técnicos certificados por el SENA y vitrina general.
                   </p>
                 </div>
                 <span className="mt-3 text-[11px] font-mono text-[#0066B3]">/</span>
@@ -382,25 +382,6 @@ export default function MapaDelSitioPage() {
                 </p>
               </Link>
             </div>
-          </div>
-
-          {/* AVISO TÉCNICO SOBRE SITEMAP XML */}
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-[#5B6570] flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#0066B3] flex-shrink-0" />
-              <span>
-                Para motores de búsqueda (Google, Bing) y herramientas de indexación técnica, consulta el archivo estandarizado XML.
-              </span>
-            </div>
-            <a
-              href="/sitemap.xml"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#0066B3] font-semibold hover:underline flex-shrink-0"
-            >
-              <span>sitemap.xml</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
           </div>
 
         </div>

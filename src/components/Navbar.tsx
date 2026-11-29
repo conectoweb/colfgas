@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from './Logo';
-import { NAV_LINKS, SERVICE_SUB_LINKS, ABOUT_SUB_LINKS } from '@/lib/constants';
+import { SERVICE_SUB_LINKS, ABOUT_SUB_LINKS } from '@/lib/constants';
 import {
   Menu,
   X,
@@ -54,7 +54,7 @@ export function Navbar() {
     }
     servicesTimeoutRef.current = setTimeout(() => {
       setServicesDropdownOpen(false);
-    }, 200);
+    }, 250);
   };
 
   const handleAboutMouseEnter = () => {
@@ -76,7 +76,7 @@ export function Navbar() {
     }
     aboutTimeoutRef.current = setTimeout(() => {
       setAboutDropdownOpen(false);
-    }, 200);
+    }, 250);
   };
 
   // Cleanup timers on unmount
@@ -255,6 +255,7 @@ export function Navbar() {
               <button
                 ref={servicesButtonRef}
                 type="button"
+                onMouseEnter={handleServicesMouseEnter}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (servicesTimeoutRef.current) clearTimeout(servicesTimeoutRef.current);
@@ -294,7 +295,6 @@ export function Navbar() {
                   aria-label="Submenú de Servicios"
                   onClick={(e) => e.stopPropagation()}
                   onMouseEnter={handleServicesMouseEnter}
-                  onMouseLeave={handleServicesMouseLeave}
                 >
                   <div className="rounded-2xl bg-white border border-slate-200 shadow-2xl p-2.5">
                     {SERVICE_SUB_LINKS.map((sub) => {
@@ -370,6 +370,7 @@ export function Navbar() {
               <button
                 ref={aboutButtonRef}
                 type="button"
+                onMouseEnter={handleAboutMouseEnter}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (aboutTimeoutRef.current) clearTimeout(aboutTimeoutRef.current);
@@ -409,7 +410,6 @@ export function Navbar() {
                   aria-label="Submenú de Nosotros"
                   onClick={(e) => e.stopPropagation()}
                   onMouseEnter={handleAboutMouseEnter}
-                  onMouseLeave={handleAboutMouseLeave}
                 >
                   <div className="rounded-2xl bg-white border border-slate-200 shadow-2xl p-2.5">
                     {ABOUT_SUB_LINKS.map((sub) => {

@@ -119,7 +119,7 @@ export function ProjectsClient() {
               Las <strong>46 fotografías documentales</strong> presentadas a continuación corresponden al banco de
               registros técnicos de obra de instalaciones de gas (baterías de medición, tuberías soldadas, montantes
               verticales, gabinetes, manómetros y válvulas de corte) conforme a altos estándares de calidad, seguridad y
-              lineamientos de Vanti.
+              criterios de seguridad técnica.
             </p>
           </div>
         </div>
@@ -343,7 +343,7 @@ export function ProjectsClient() {
                 <Info className="w-4 h-4 text-[#0066B3] flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <p>
                   <strong>Registro técnico documental:</strong> Fotografía tomada en obra para control de calidad,
-                  registro de trazado de tuberías e inspección de centros de medición bajo estándares de Vanti.
+                  registro de trazado de tuberías e inspección de centros de medición en redes fijas.
                 </p>
               </div>
             </div>
@@ -358,7 +358,7 @@ export function ProjectsClient() {
         </h3>
         <p className="text-xs sm:text-sm text-[#5B6570] leading-relaxed">
           Nuestros ingenieros analizan tus planos arquitectónicos e hidráulicos para entregarte una propuesta técnica y
-          económica conforme a altos estándares de ingeniería y especificaciones de Vanti.
+          técnica para tu proyecto de red fija de gas natural.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link

@@ -21,7 +21,7 @@ import { COMPANY_INFO } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Reparaciones de Gas Natural y Mantenimiento en Bogotá | COLFGAS',
   description:
-    'Servicio técnico y reparaciones de gas natural en Bogotá y alrededores. Detección rápida de fugas y pruebas de hermeticidad con técnicos de gas certificados por Vanti.',
+    'Reparaciones de gas natural, mantenimiento de redes, mantenimiento de calentadores y revisión obligatoria de cinco años con técnicos certificados por el SENA.',
   alternates: {
     canonical: '/servicios/mantenimiento',
   },
@@ -135,7 +135,7 @@ export default function MantenimientoPage() {
               </h1>
 
               <p className="text-base sm:text-lg text-[#5B6570] leading-relaxed">
-                ¿Fugas de gas, baja presión o suspensión del servicio? En <strong>COLFGAS</strong> contamos con <strong>técnicos en gas natural e instaladores certificados por Vanti</strong>. Realizamos reparaciones de gas urgentes, mantenimiento preventivo, adecuación de puntos para gasodomésticos y pruebas de hermeticidad en Bogotá y alrededores para que recuperes la tranquilidad de inmediato.
+                ¿Fugas de gas, baja presión o revisión obligatoria de cinco años? En <strong>COLFGAS</strong> contamos con <strong>técnicos certificados por el SENA</strong> para realizar reparaciones de gas, mantenimiento de redes, mantenimiento de calentadores, puntos adicionales y pruebas de hermeticidad.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -172,7 +172,7 @@ export default function MantenimientoPage() {
                   <div className="absolute top-3 right-3">
                     <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-[#0066B3] shadow-md border border-sky-200 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#287A1C]" aria-hidden="true" />
-                      <span>Empresa Certificada por Vanti</span>
+                      <span>Técnicos Certificados por el SENA</span>
                     </span>
                   </div>
                 </div>
@@ -295,7 +295,7 @@ export default function MantenimientoPage() {
                     Mantenimiento de Medidores
                   </h3>
                   <p className="text-xs text-[#5B6570] mt-1 line-clamp-2">
-                    Sustitución de accesorios desgastados y preparación para certificación de Vanti.
+                    Sustitución de accesorios desgastados y alistamiento para la revisión obligatoria de cinco años.
                   </p>
                 </div>
               </div>
@@ -369,7 +369,7 @@ export default function MantenimientoPage() {
                   <div className="w-8 h-8 rounded-lg bg-emerald-100 text-[#287A1C] flex items-center justify-center font-bold text-sm">
                     1
                   </div>
-                  <h3 className="font-bold text-[#263238]">Revisión Periódica de Vanti</h3>
+                  <h3 className="font-bold text-[#263238]">Revisión Obligatoria de Cinco Años</h3>
                 </div>
                 <p className="text-xs sm:text-sm text-[#5B6570] leading-relaxed">
                   Si tu instalación residencial o comercial tiene pendiente la inspección quinquenal obligatoria o recibió observaciones de la distribuidora para habilitación.
@@ -468,7 +468,7 @@ export default function MantenimientoPage() {
               ¿Requieres mantenimiento preventivo o prueba de hermeticidad?
             </h2>
             <p className="text-sm sm:text-base text-sky-100 max-w-2xl mx-auto">
-              Comunícate con COLFGAS CONSTRUCCIONES S.A.S. Empresa certificada por Vanti.
+              Comunícate con COLFGAS CONSTRUCCIONES S.A.S. Técnicos certificados por el SENA.
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               <Link

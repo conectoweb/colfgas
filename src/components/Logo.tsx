@@ -19,11 +19,13 @@ export function Logo({ variant = 'dark', className = '', showTagline = false }: 
       } ${className}`}
     >
       <Image
-        src="/logos/logo-colfgas.png"
+        src="/logos/logo-colfgas.webp"
         alt="COLFGAS CONSTRUCCIONES S.A.S."
         width={217}
         height={72}
+        sizes="(max-width: 640px) 160px, 217px"
         priority={!isLight}
+        loading={isLight ? 'lazy' : undefined}
         className="h-10 sm:h-12 w-auto object-contain"
       />
       {showTagline && (

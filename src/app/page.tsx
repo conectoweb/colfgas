@@ -64,19 +64,19 @@ export default function LandingPage() {
               {/* Sello de Especialidad */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#287A1C] shadow-sm">
                 <ShieldCheck className="w-4 h-4 text-[#287A1C]" aria-hidden="true" />
-                <span>Técnicos e Instaladores de Gas Certificados • Bogotá y Sabana</span>
+                <span>Técnicos Certificados por el SENA • Redes Fijas de Gas Natural</span>
               </div>
 
               {/* H1 Semántico Principal */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-normal text-[#263238] leading-tight">
-                Instalación y Reparación de Gas Natural en{' '}
-                <span className="text-[#0066B3]">Bogotá</span> y{' '}
-                <span className="text-[#287A1C]">Alrededores</span>
+                Instalaciones de gas natural para{' '}
+                <span className="text-[#0066B3]">viviendas, comercios</span> e{' '}
+                <span className="text-[#287A1C]">industrias</span>
               </h1>
 
               {/* Propuesta de Valor */}
               <p className="text-base sm:text-lg md:text-xl text-[#5B6570] leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                ¿Necesitas una red de gas para una vivienda o una industria? En <strong>COLFGAS</strong> te entregamos soluciones rápidas, seguras y 100% garantizadas. <strong>Instalación de gas natural</strong>, <strong>reparaciones de gas</strong> y mantenimiento con técnicos certificados por Vanti. Cero demoras, máxima protección y habilitación asegurada en Bogotá y municipios aledaños.
+                En <strong>COLFGAS</strong> ofrecemos instalaciones, puntos adicionales, reparaciones, mantenimientos, trámites y solicitudes para redes fijas de gas natural. Atendemos instalación interna residencial y comercial, instalación industrial, revisión obligatoria de cinco años y mantenimiento de calentadores.
               </p>
 
               {/* Exclusion Note: No Gas Vehicular */}
@@ -113,19 +113,19 @@ export default function LandingPage() {
                 <div className="p-2.5 rounded-lg bg-white/70 border border-slate-200/80">
                   <div className="text-base sm:text-lg font-bold text-[#287A1C] flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#287A1C]" aria-hidden="true" />
-                    <span>Certificados Vanti</span>
+                    <span>Redes Fijas</span>
                   </div>
-                  <div className="text-xs text-[#5B6570]">Instaladores Homologados</div>
+                  <div className="text-xs text-[#5B6570]">Vivienda e Industria</div>
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-white/70 border border-slate-200/80">
-                  <div className="text-base sm:text-lg font-bold text-[#0066B3]">Bogotá y Sabana</div>
-                  <div className="text-xs text-[#5B6570]">Respuesta Inmediata</div>
+                  <div className="text-base sm:text-lg font-bold text-[#0066B3]">Sede en Bogotá</div>
+                  <div className="text-xs text-[#5B6570]">Atención directa</div>
                 </div>
 
                 <div className="col-span-2 sm:col-span-1 p-2.5 rounded-lg bg-white/70 border border-slate-200/80">
-                  <div className="text-base sm:text-lg font-bold text-[#263238]">100% Hermético</div>
-                  <div className="text-xs text-[#5B6570]">Seguridad y Cero Fugas</div>
+                  <div className="text-base sm:text-lg font-bold text-[#263238]">Control de Fugas</div>
+                  <div className="text-xs text-[#5B6570]">Pruebas de hermeticidad</div>
                 </div>
               </div>
             </div>
@@ -155,7 +155,7 @@ export default function LandingPage() {
                     Construcción, instalación y mantenimiento de redes de gas
                   </p>
                   <p className="text-[11px] text-[#5B6570] mt-0.5">
-                    Bogotá D.C. • Sede: {COMPANY_INFO.address}
+                    Bogotá, Colombia • Contacto: {COMPANY_INFO.contactAddress}
                   </p>
                 </div>
               </div>
@@ -165,7 +165,7 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          SECCIÓN DE CONFIANZA: CERTIFICACIÓN VANTI (Mención única destacada)
+          SECCIÓN DE CONFIANZA: CERTIFICACIÓN SENA Y REGISTRO SIC
           ========================================================================= */}
       <section className="bg-slate-50 border-b border-slate-200 py-8 sm:py-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -173,16 +173,24 @@ export default function LandingPage() {
             <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-[#287A1C] flex items-center justify-center flex-shrink-0">
               <ShieldCheck className="w-8 h-8" aria-hidden="true" />
             </div>
-            <div className="flex-1 space-y-1">
-              <span className="inline-block px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 text-[#287A1C] border border-emerald-200 mb-1">
-                Respaldo Oficial
+            <div className="flex-1 space-y-2">
+              <span className="inline-block px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 text-[#287A1C] border border-emerald-200">
+                Respaldo Técnico
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-[#263238]">
-                {COMPANY_INFO.vantiCertification}
+                {COMPANY_INFO.senaCertification}
               </h2>
               <p className="text-xs sm:text-sm text-[#5B6570] leading-relaxed">
-                COLFGAS CONSTRUCCIONES S.A.S. cuenta con la certificación oficial de Vanti para la construcción, instalación y mantenimiento de redes de gas natural, respaldando que nuestras obras se ejecutan bajo los estándares, procedimientos y especificaciones técnicas de la empresa distribuidora en Colombia.
+                Nuestro personal técnico está certificado por el SENA para ejecutar instalaciones internas, puntos adicionales, reparaciones, mantenimientos de calentadores y redes fijas de gas natural.
               </p>
+              <div className="pt-2 border-t border-slate-100 text-xs text-[#263238]">
+                <p className="font-semibold">
+                  Código SIC de registro: {COMPANY_INFO.sicCode} (alcance residencial y comercial)
+                </p>
+                <p className="text-[#5B6570] mt-0.5">
+                  {COMPANY_INFO.sicDisclaimer}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -195,13 +203,13 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-14">
             <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-[#287A1C] border border-emerald-200 mb-3">
-              Instaladores y Técnicos en Gas Natural
+              Servicios Especializados
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#263238]">
-              Servicios de Gas Natural en Bogotá y Alrededores
+              Servicios de Redes de Gas Natural y GLP
             </h2>
             <p className="mt-3 text-base text-[#5B6570] leading-relaxed">
-              En COLFGAS realizamos instalaciones de gas natural, mantenimiento preventivo y reparaciones de gas con instaladores certificados por Vanti para viviendas, comercios e industrias.
+              Construimos, instalamos y mantenemos redes fijas de gas para viviendas e industrias. Realizamos pruebas de hermeticidad (verificación de presión para detectar fugas) y mantenimiento preventivo.
             </p>
           </div>
 
@@ -605,17 +613,6 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Transparent Notice about Technical Illustrations */}
-          <div className="mb-12 p-5 rounded-2xl bg-blue-50/80 border border-blue-200 text-slate-800 max-w-4xl mx-auto flex items-start gap-3.5">
-            <Camera className="w-5 h-5 text-[#0066B3] flex-shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="text-xs sm:text-sm leading-relaxed">
-              <strong className="font-bold text-[#0066B3]">Ilustraciones Técnicas de Alcance:</strong>{' '}
-              Las imágenes a continuación representan de manera gráfica y realista el alcance técnico de nuestras
-              soluciones en redes matrices, estaciones ERM de regulación y pruebas de hermeticidad, garantizando total
-              transparencia técnica y constructiva.
-            </div>
-          </div>
-
           {/* Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {PROJECTS_GALLERY.map((project) => (
@@ -641,10 +638,6 @@ export default function LandingPage() {
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
                         <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-black/60 backdrop-blur-md text-white border border-white/20">
                           {project.category}
-                        </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#43BE24] text-white shadow-sm flex items-center gap-1">
-                          <Camera className="w-3 h-3" aria-hidden="true" />
-                          <span>Ilustración Técnica</span>
                         </span>
                       </div>
 
@@ -696,11 +689,6 @@ export default function LandingPage() {
                       <span>{project.scope}</span>
                     </div>
                   </div>
-                </div>
-
-                {/* Footer */}
-                <div className="px-6 py-3 bg-slate-50 border-t border-slate-100 text-[11px] text-[#5B6570] text-center font-medium">
-                  {project.confirmationDetails}
                 </div>
               </article>
             ))}
@@ -834,18 +822,26 @@ export default function LandingPage() {
                 </span>
                 <h3 className="text-lg font-bold text-[#263238] mt-1">Canales de Contacto</h3>
                 <p className="text-xs text-[#5B6570] mt-1.5 leading-relaxed">
-                  Accede a nuestros canales de llamada directa y WhatsApp en la sección oficial de contacto.
+                  Comunícate directamente por llamada telefónica o WhatsApp con nuestro equipo, o visita nuestra página de contacto.
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100">
-                <Link
-                  href="/contacto"
+              <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col gap-2">
+                <a
+                  href={COMPANY_INFO.whatsapp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-[#263238] bg-[#43BE24] hover:bg-[#37A51D] shadow-sm transition-all"
                 >
-                  <span>Hablar por WhatsApp o Teléfono</span>
+                  <span>Escribir por WhatsApp</span>
                   <ArrowRight className="w-4 h-4 text-[#263238]" aria-hidden="true" />
-                </Link>
+                </a>
+                <a
+                  href={COMPANY_INFO.phoneCallUrl}
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold text-[#0066B3] bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-all"
+                >
+                  <span>Llamar por Teléfono</span>
+                </a>
               </div>
             </div>
 
@@ -856,28 +852,25 @@ export default function LandingPage() {
                   <MapPin className="w-6 h-6 text-[#0066B3]" aria-hidden="true" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#5B6570]">
-                  Sede Principal
+                  Atención al Cliente
                 </span>
-                <h3 className="text-lg font-bold text-[#263238] mt-1">Sede en Bogotá</h3>
+                <h3 className="text-lg font-bold text-[#263238] mt-1">Dirección de Contacto</h3>
                 <p className="text-xs text-[#5B6570] mt-1.5 leading-relaxed">
-                  Base operativa central para atender proyectos en Bogotá y municipios de la Sabana.
+                  Punto de contacto informado para atención de solicitudes y coordinación de servicios.
                 </p>
                 <div className="mt-3 text-xs font-bold text-[#263238]">
-                  {COMPANY_INFO.address}
+                  {COMPANY_INFO.contactAddress}
                 </div>
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100">
-                <a
-                  href={COMPANY_INFO.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/contacto"
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold text-[#263238] bg-slate-100 hover:bg-slate-200 transition-all"
-                  aria-label="Ver ubicación de COLFGAS en Google Maps con dirección exacta"
                 >
-                  <span>Ver en Google Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-                </a>
+                  <span>Ir al formulario de contacto</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
@@ -886,7 +879,7 @@ export default function LandingPage() {
           <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm text-center space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#287A1C]">
               <ShieldCheck className="w-4 h-4 text-[#287A1C]" aria-hidden="true" />
-              <span>Instaladores de Gas Certificados por Vanti</span>
+              <span>Atención Directa y Asesoría Técnica</span>
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-bold text-[#263238]">
@@ -894,7 +887,7 @@ export default function LandingPage() {
             </h3>
 
             <p className="text-sm sm:text-base text-[#5B6570] max-w-2xl mx-auto leading-relaxed">
-              Habla hoy mismo con nuestros <strong>técnicos en gas natural</strong>. Asesoramos tu obra, revisamos tus requerimientos y te entregamos una cotización clara y sin sobrecostos en Bogotá y alrededores.
+              Comunícate con nuestro equipo para recibir asesoría sobre tu proyecto o mantenimiento de redes fijas de gas.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -902,13 +895,13 @@ export default function LandingPage() {
                 href="/contacto"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-base font-bold text-white bg-[#0066B3] hover:bg-[#005291] shadow-md transition-all focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sky-300 min-h-[48px]"
               >
-                <span>Hablar con un Técnico de Gas Ahora</span>
+                <span>Ir a Contáctanos</span>
                 <ArrowRight className="w-5 h-5 text-white" aria-hidden="true" />
               </Link>
             </div>
 
             <div className="pt-4 text-xs text-[#5B6570]">
-              Sede: {COMPANY_INFO.address}
+              Dirección de contacto: {COMPANY_INFO.contactAddress}
             </div>
           </div>
         </div>
