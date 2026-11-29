@@ -46,10 +46,27 @@ export function getMysqlPool(): mysql.Pool {
   return pool;
 }
 
+export async function testDatabaseConnection(
+  activePool: mysql.Pool
+): Promise<void> {
+  await activePool.query('SELECT 1');
+}
+
+export async function checkSolicitudesTableExists(
+  activePool: mysql.Pool
+): Promise<boolean> {
+  const [rows] = await activePool.query<mysql.RowDataPacket[]>(
+    "SHOW TABLES LIKE 'solicitudes_servicio'"
+  );
+  return Array.isArray(rows) && rows.length > 0;
+}
+
 export async function ensureSolicitudesTable(
   activePool: mysql.Pool
 ): Promise<void> {
   if (tableEnsured) return;
+
+  await testDatabaseConnection(activePool);
 
   await activePool.execute(`
     CREATE TABLE IF NOT EXISTS solicitudes_servicio (

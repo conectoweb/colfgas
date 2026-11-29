@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import type { ResultSetHeader } from 'mysql2/promise';
-import { getMysqlPool, ensureSolicitudesTable, getDbDiagnostics } from '@/lib/db';
-import { sendSolicitudNotification } from '@/lib/mailer';
+import {
+  getMysqlPool,
+  testDatabaseConnection,
+  checkSolicitudesTableExists,
+  ensureSolicitudesTable,
+  getDbDiagnostics,
+} from '@/lib/db';
+import { sendSolicitudNotification, normalizeEmailFrom } from '@/lib/mailer';
 import { SERVICE_OPTIONS, ContactPreference } from '@/lib/solicitudes';
 
 export const runtime = 'nodejs';
@@ -51,6 +57,65 @@ function isDuplicateSubmission(fingerprint: string, now: number): boolean {
 
 function formatMysqlDatetime(date: Date): string {
   return date.toISOString().slice(0, 19).replace('T', ' ');
+}
+
+export async function GET() {
+  const dbEnv = getDbDiagnostics();
+  let emailFromValid = false;
+  try {
+    normalizeEmailFrom(process.env.EMAIL_FROM);
+    emailFromValid = true;
+  } catch {
+    emailFromValid = false;
+  }
+
+  try {
+    const pool = getMysqlPool();
+    await testDatabaseConnection(pool);
+    await ensureSolicitudesTable(pool);
+    const tableExists = await checkSolicitudesTableExists(pool);
+
+    return NextResponse.json(
+      {
+        ok: true,
+        dbConnected: true,
+        tableExists,
+        dbEnvConfigured:
+          dbEnv.hasHost && dbEnv.hasName && dbEnv.hasUser && dbEnv.hasPassword,
+        resendConfigured: Boolean(process.env.RESEND_API_KEY?.trim()),
+        emailToConfigured: Boolean(process.env.EMAIL_TO?.trim()),
+        emailFromValid,
+      },
+      { status: 200 }
+    );
+  } catch (dbErr: unknown) {
+    const code =
+      dbErr && typeof dbErr === 'object' && 'code' in dbErr
+        ? String((dbErr as { code?: unknown }).code)
+        : dbErr instanceof Error
+        ? dbErr.message
+        : 'DB_ERROR';
+
+    console.error('[solicitudes] Fallo prueba segura de conexión MySQL:', {
+      code,
+      env: dbEnv,
+    });
+
+    return NextResponse.json(
+      {
+        ok: false,
+        dbConnected: false,
+        tableExists: false,
+        errorCode: code,
+        dbEnvConfigured:
+          dbEnv.hasHost && dbEnv.hasName && dbEnv.hasUser && dbEnv.hasPassword,
+        resendConfigured: Boolean(process.env.RESEND_API_KEY?.trim()),
+        emailToConfigured: Boolean(process.env.EMAIL_TO?.trim()),
+        emailFromValid,
+      },
+      { status: 500 }
+    );
+  }
 }
 
 export async function POST(req: NextRequest) {

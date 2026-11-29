@@ -20,14 +20,42 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+export function normalizeEmailFrom(rawFrom?: string): string {
+  const value = (rawFrom || '').trim();
+  if (!value) {
+    throw new Error('RESEND_EMAIL_FROM_MISSING');
+  }
+
+  // Ya tiene formato "Nombre <correo@dominio.com>"
+  if (/^.+<\s*[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+\s*>$/.test(value)) {
+    return value;
+  }
+
+  // Es solo un correo válido: "correo@dominio.com" -> "COLFGAS <correo@dominio.com>"
+  if (/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value)) {
+    return `COLFGAS <${value}>`;
+  }
+
+  // Si viene solo un dominio sin @ (ej. "colfgas.com"), construir formato válido
+  const cleanedDomain = value.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(cleanedDomain)) {
+    console.warn(
+      '[mailer] EMAIL_FROM no contenía "@"; se normalizó usando notificaciones@<dominio>.'
+    );
+    return `COLFGAS <notificaciones@${cleanedDomain}>`;
+  }
+
+  throw new Error('RESEND_EMAIL_FROM_INVALID');
+}
+
 export async function sendSolicitudNotification(
   data: SolicitudEmailPayload
 ): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const to = process.env.EMAIL_TO?.trim() || 'colfgas@gmail.com';
-  const from = process.env.EMAIL_FROM?.trim();
+  const from = normalizeEmailFrom(process.env.EMAIL_FROM);
 
-  if (!apiKey || !from || !to) {
+  if (!apiKey || !to) {
     throw new Error('RESEND_CONFIG_MISSING');
   }
 
