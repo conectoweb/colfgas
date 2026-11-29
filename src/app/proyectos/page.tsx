@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getProjectsCollectionSchema } from '@/lib/schema';
 import { ProjectsClient } from '@/components/ProjectsClient';
 
 export const metadata: Metadata = {
@@ -13,17 +14,11 @@ export const metadata: Metadata = {
 };
 
 export default function ProyectosPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Proyectos', url: '/proyectos' },
-  ]);
+  const projectsJsonLd = getProjectsCollectionSchema();
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={projectsJsonLd} />
 
       {/* Header Banner */}
       <section className="bg-gradient-to-b from-[#F4F7F8] via-white to-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">

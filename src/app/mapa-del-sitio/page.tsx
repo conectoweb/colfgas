@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { COMPANY_INFO } from '@/lib/constants';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getWebPageWithBreadcrumbSchema } from '@/lib/schema';
 import {
   Home,
   Building2,
@@ -28,18 +29,21 @@ export const metadata: Metadata = {
 };
 
 export default function MapaDelSitioPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Nosotros', url: '/nosotros' },
-    { name: 'Mapa del Sitio', url: '/mapa-del-sitio' },
-  ]);
+  const pageJsonLd = getWebPageWithBreadcrumbSchema({
+    path: '/mapa-del-sitio',
+    name: 'Mapa del Sitio Web | COLFGAS CONSTRUCCIONES S.A.S.',
+    description:
+      'Estructura navegable y organizada de todas las páginas, servicios técnicos de redes de gas y canales de atención de COLFGAS CONSTRUCCIONES S.A.S.',
+    breadcrumbs: [
+      { name: 'Inicio', path: '/' },
+      { name: 'Nosotros', path: '/nosotros' },
+      { name: 'Mapa del Sitio', path: '/mapa-del-sitio' },
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={pageJsonLd} />
 
       {/* Header Banner */}
       <section className="bg-gradient-to-b from-[#F4F7F8] via-white to-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">

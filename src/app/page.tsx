@@ -28,17 +28,15 @@ import {
   FAQS_LANDING,
 } from '@/lib/constants';
 import { FaqAccordion } from '@/components/FaqAccordion';
-import { getHomeStructuredData } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getHomeSchema } from '@/lib/schema';
 
 export default function LandingPage() {
-  const homeJsonLd = getHomeStructuredData();
+  const homeJsonLd = getHomeSchema();
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
-      />
+      <JsonLd data={homeJsonLd} />
       {/* =========================================================================
           SECCIÓN 1: INICIO (HERO)
           ========================================================================= */}

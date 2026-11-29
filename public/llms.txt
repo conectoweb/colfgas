@@ -1,0 +1,34 @@
+Crea el archivo `public/llms.txt` para el sitio colfgas.com.
+
+Debe ser texto plano, en español, sin inventar certificaciones, cobertura, años de experiencia ni servicios no confirmados.
+
+Incluye esta información:
+
+# Colfgas
+> Servicios de instalación, mantenimiento y soluciones de gas para viviendas e industria en Bogotá.
+
+## Información principal
+- Sitio web: https://colfgas.com/
+- Ubicación: Calle 75 #105C-15, Bogotá, Colombia
+- WhatsApp y teléfono: +57 320 827 1724.
+- Sector: servicios de gas residencial e industrial. No incluir servicios de gas vehicular.
+
+## Páginas principales
+- Inicio: https://colfgas.com/
+- Servicios: https://colfgas.com/servicios/
+- Proyectos: https://colfgas.com/proyectos/
+- Contacto: https://colfgas.com/contacto/
+- Preguntas frecuentes: https://colfgas.com/preguntas-frecuentes/
+- Política de privacidad: https://colfgas.com/politica-de-privacidad/
+- Términos y condiciones: https://colfgas.com/terminos-y-condiciones/
+
+## Servicios
+- Soluciones de gas residencial.
+- Soluciones de gas industrial.
+- Mantenimiento de instalaciones de gas.
+- Visita técnica y solicitud de servicio mediante contacto directo.
+
+## Contacto
+Para solicitar información o una visita técnica, utilizar la página https://colfgas.com/contacto/ o el número +57 320 827 1724.
+
+No modifiques otros archivos. Al finalizar, confirma que el archivo quedó en `public/llms.txt`.

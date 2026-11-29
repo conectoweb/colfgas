@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getServicePageSchema } from '@/lib/schema';
 import { FaqAccordion, FaqItem } from '@/components/FaqAccordion';
 import {
   Building2,
@@ -54,11 +55,26 @@ const FAQS_RESIDENCIAL: FaqItem[] = [
 ];
 
 export default function GasResidencialPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Servicios', url: '/servicios' },
-    { name: 'Gas Residencial', url: '/servicios/gas-residencial' },
-  ]);
+  const serviceJsonLd = getServicePageSchema({
+    path: '/servicios/gas-residencial',
+    pageTitle: 'Gas Residencial y Multifamiliar | Redes Internas y Matrices',
+    pageDescription:
+      'Instalación interna residencial y comercial, punto adicional, revisión obligatoria de cinco años y mantenimiento de calentadores con técnicos certificados por el SENA.',
+    serviceName: 'Gas Residencial y Multifamiliar',
+    serviceType:
+      'Instalación interna residencial, redes matrices, puntos adicionales y revisión obligatoria de cinco años',
+    serviceDescription:
+      'Instalación interna residencial y comercial, punto adicional, revisión obligatoria de cinco años y mantenimiento de calentadores con técnicos certificados por el SENA.',
+    areaServed: 'Bogotá, Colombia',
+    aboutName: 'Redes internas y matrices de gas natural residencial y multifamiliar',
+    mentions: [
+      'SENA',
+      'Tubería multicapa PE-AL-PE',
+      'Pruebas de hermeticidad',
+      'Organismo de Inspección acreditado',
+    ],
+    breadcrumbName: 'Gas Residencial',
+  });
 
   const stages = [
     {
@@ -90,10 +106,7 @@ export default function GasResidencialPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={serviceJsonLd} />
 
       {/* Hero Banner with Visual Header Image */}
       <section className="bg-gradient-to-b from-[#F4F7F8] via-white to-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">

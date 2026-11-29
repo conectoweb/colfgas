@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getWebPageWithBreadcrumbSchema } from '@/lib/schema';
 import { COMPANY_INFO, DIFFERENTIALS, CLIENT_VALIDATION_CHECKLIST } from '@/lib/constants';
 import {
   ShieldCheck,
@@ -23,17 +24,20 @@ export const metadata: Metadata = {
 };
 
 export default function NosotrosPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Nosotros', url: '/nosotros' },
-  ]);
+  const pageJsonLd = getWebPageWithBreadcrumbSchema({
+    path: '/nosotros',
+    name: 'Nosotros | COLFGAS CONSTRUCCIONES S.A.S.',
+    description:
+      'Conoce a COLFGAS CONSTRUCCIONES S.A.S., empresa colombiana de ingeniería y construcción especializada en redes de gas para viviendas e industrias.',
+    breadcrumbs: [
+      { name: 'Inicio', path: '/' },
+      { name: 'Nosotros', path: '/nosotros' },
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={pageJsonLd} />
 
       {/* Hero Banner - Luminous & Modern */}
       <section className="bg-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">

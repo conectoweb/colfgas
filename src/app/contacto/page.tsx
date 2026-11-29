@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { COMPANY_INFO } from '@/lib/constants';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getContactPageSchema } from '@/lib/schema';
 import { ContactForm } from '@/components/ContactForm';
 import {
   Phone,
@@ -29,17 +30,11 @@ export const metadata: Metadata = {
 };
 
 export default function ContactoPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Contáctanos', url: '/contacto' },
-  ]);
+  const contactJsonLd = getContactPageSchema();
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={contactJsonLd} />
 
       {/* Header Banner - Hero Comercial de Contacto */}
       <section className="bg-gradient-to-b from-[#F4F7F8] via-white to-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">

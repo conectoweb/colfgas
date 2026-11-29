@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getServicePageSchema } from '@/lib/schema';
 import { FaqAccordion, FaqItem } from '@/components/FaqAccordion';
 import {
   Wrench,
@@ -55,11 +56,26 @@ const FAQS_MANTENIMIENTO: FaqItem[] = [
 ];
 
 export default function MantenimientoPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Servicios', url: '/servicios' },
-    { name: 'Mantenimiento', url: '/servicios/mantenimiento' },
-  ]);
+  const serviceJsonLd = getServicePageSchema({
+    path: '/servicios/mantenimiento',
+    pageTitle: 'Reparaciones de Gas Natural y Mantenimiento en Bogotá | COLFGAS',
+    pageDescription:
+      'Reparaciones de gas natural, mantenimiento de redes, mantenimiento de calentadores y revisión obligatoria de cinco años con técnicos certificados por el SENA.',
+    serviceName: 'Reparaciones de Gas Natural y Mantenimiento',
+    serviceType:
+      'Reparaciones de gas natural, mantenimiento de redes fijas, pruebas de hermeticidad y revisión obligatoria de cinco años',
+    serviceDescription:
+      'Reparaciones de gas natural, mantenimiento de redes, mantenimiento de calentadores y revisión obligatoria de cinco años con técnicos certificados por el SENA.',
+    areaServed: 'Bogotá, Colombia',
+    aboutName: 'Mantenimiento preventivo y correctivo de redes fijas de gas natural',
+    mentions: [
+      'SENA',
+      'Pruebas de hermeticidad neumática',
+      'Reguladores de presión',
+      'Estaciones ERM',
+    ],
+    breadcrumbName: 'Mantenimiento',
+  });
 
   const maintenanceServices = [
     {
@@ -96,10 +112,7 @@ export default function MantenimientoPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={serviceJsonLd} />
 
       {/* Hero Banner */}
       <section className="bg-gradient-to-b from-[#F4F7F8] via-white to-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">

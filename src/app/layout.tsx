@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { WebMCPTools } from '@/components/WebMCPTools';
 import { COMPANY_INFO, SITE_METADATA } from '@/lib/constants';
 
 export const metadata: Metadata = {
@@ -120,6 +121,9 @@ export default function RootLayout({
 
         {/* Global Footer */}
         <Footer />
+
+        {/* WebMCP Tools Registration */}
+        <WebMCPTools />
       </body>
     </html>
   );

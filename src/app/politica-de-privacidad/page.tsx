@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { COMPANY_INFO } from '@/lib/constants';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getWebPageWithBreadcrumbSchema } from '@/lib/schema';
 import { ShieldCheck, AlertCircle } from 'lucide-react';
 import { ClientConfirmationBadge } from '@/components/ClientConfirmationBadge';
 
@@ -15,17 +16,20 @@ export const metadata: Metadata = {
 };
 
 export default function PoliticaPrivacidadPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Política de Privacidad', url: '/politica-de-privacidad' },
-  ]);
+  const pageJsonLd = getWebPageWithBreadcrumbSchema({
+    path: '/politica-de-privacidad',
+    name: 'Política de Tratamiento de Datos Personales | COLFGAS',
+    description:
+      'Política de Tratamiento y Protección de Datos Personales de COLFGAS CONSTRUCCIONES S.A.S., en cumplimiento de la Ley 1581 de 2012 de Colombia.',
+    breadcrumbs: [
+      { name: 'Inicio', path: '/' },
+      { name: 'Política de Privacidad', path: '/politica-de-privacidad' },
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={pageJsonLd} />
 
       <section className="bg-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

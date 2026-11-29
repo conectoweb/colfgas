@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { COMPANY_INFO } from '@/lib/constants';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getWebPageWithBreadcrumbSchema } from '@/lib/schema';
 import { FileCheck, AlertCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -14,17 +15,20 @@ export const metadata: Metadata = {
 };
 
 export default function TerminosCondicionesPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Términos y Condiciones', url: '/terminos-y-condiciones' },
-  ]);
+  const pageJsonLd = getWebPageWithBreadcrumbSchema({
+    path: '/terminos-y-condiciones',
+    name: 'Términos y Condiciones | COLFGAS CONSTRUCCIONES S.A.S.',
+    description:
+      'Términos y condiciones de uso del sitio web y alcance preliminar de cotizaciones de COLFGAS CONSTRUCCIONES S.A.S.',
+    breadcrumbs: [
+      { name: 'Inicio', path: '/' },
+      { name: 'Términos y Condiciones', path: '/terminos-y-condiciones' },
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={pageJsonLd} />
 
       <section className="bg-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

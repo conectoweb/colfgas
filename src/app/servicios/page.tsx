@@ -4,7 +4,8 @@ import Image from 'next/image';
 import { SERVICES_CATALOG } from '@/lib/constants';
 import { ServiceCard } from '@/components/ServiceCard';
 import { FaqAccordion, FaqItem } from '@/components/FaqAccordion';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getServicesCollectionSchema } from '@/lib/schema';
 import {
   ShieldCheck,
   ArrowRight,
@@ -59,17 +60,11 @@ const FAQS_SERVICIOS: FaqItem[] = [
 ];
 
 export default function ServiciosPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Servicios', url: '/servicios' },
-  ]);
+  const serviciosJsonLd = getServicesCollectionSchema();
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={serviciosJsonLd} />
 
       {/* Header Banner with Visual Hero Diagram */}
       <section className="bg-gradient-to-b from-[#F4F7F8] via-white to-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">

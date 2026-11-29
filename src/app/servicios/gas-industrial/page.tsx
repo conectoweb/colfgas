@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getBreadcrumbJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { getServicePageSchema } from '@/lib/schema';
 import { FaqAccordion, FaqItem } from '@/components/FaqAccordion';
 import {
   Factory,
@@ -55,11 +56,26 @@ const FAQS_INDUSTRIAL: FaqItem[] = [
 ];
 
 export default function GasIndustrialPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'Inicio', url: '/' },
-    { name: 'Servicios', url: '/servicios' },
-    { name: 'Gas Industrial', url: '/servicios/gas-industrial' },
-  ]);
+  const serviceJsonLd = getServicePageSchema({
+    path: '/servicios/gas-industrial',
+    pageTitle: 'Gas Industrial y Comercial | Redes de Media y Alta Presión',
+    pageDescription:
+      'Instalaciones industriales de gas natural, tendido de tuberías fijas, reparaciones y mantenimiento de redes con técnicos certificados por el SENA.',
+    serviceName: 'Gas Industrial y Comercial',
+    serviceType:
+      'Instalaciones industriales de gas natural, redes de media y alta presión y estaciones de regulación y medición (ERM)',
+    serviceDescription:
+      'Instalaciones industriales de gas natural, tendido de tuberías fijas, reparaciones y mantenimiento de redes con técnicos certificados por el SENA.',
+    areaServed: 'Bogotá, Colombia',
+    aboutName: 'Redes de gas natural de media y alta presión para industria y comercio',
+    mentions: [
+      'SENA',
+      'Estación de Regulación y Medición (ERM)',
+      'Tubería de acero al carbono',
+      'Polietileno de alta densidad (PEAD)',
+    ],
+    breadcrumbName: 'Gas Industrial',
+  });
 
   const industrialStages = [
     {
@@ -91,10 +107,7 @@ export default function GasIndustrialPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={serviceJsonLd} />
 
       {/* Hero Banner with Visual Header Image */}
       <section className="bg-gradient-to-b from-[#F4F7F8] via-white to-[#F4F7F8] border-b border-slate-200 py-12 sm:py-16 text-[#263238]">
