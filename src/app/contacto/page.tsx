@@ -95,145 +95,103 @@ export default function ContactoPage() {
             </div>
           </div>
 
-          {/* Bloques de Acción Principal: WhatsApp y Llamada Directa */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
-            {/* WhatsApp Card - Llamado de Ventas Principal */}
-            <div className="p-7 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-50/70 via-white to-emerald-50/30 border-2 border-emerald-300 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative overflow-hidden">
-              <div className="absolute top-0 right-0 transform translate-x-4 -translate-y-4 w-28 h-28 bg-[#43BE24]/10 rounded-full blur-xl pointer-events-none" />
+          {/* ¿Cómo prefieres contactarnos? */}
+          <div className="space-y-6">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#263238]">
+                ¿Cómo prefieres contactarnos?
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#5B6570] leading-relaxed">
+                Déjanos tu solicitud o escríbenos por WhatsApp; te responderemos cuando estemos disponibles.
+              </p>
+            </div>
 
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#43BE24] text-white flex items-center justify-center shadow-md">
-                    <MessageCircle className="w-8 h-8" aria-hidden="true" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* 1. Prioridad: Enviar solicitud (lleva al formulario existente) */}
+              <div className="p-7 sm:p-8 rounded-3xl bg-gradient-to-br from-sky-50/70 via-white to-sky-50/30 border-2 border-[#0066B3]/35 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#0066B3] text-white flex items-center justify-center shadow-sm">
+                      <Zap className="w-6 h-6" aria-hidden="true" />
+                    </div>
+                    <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-[#0066B3] border border-sky-200">
+                      Opción 1
+                    </span>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-200/80 text-[#287A1C] border border-emerald-300">
-                    Respuesta Inmediata
-                  </span>
+
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#263238]">
+                    Enviar solicitud
+                  </h3>
+                  <p className="text-sm text-[#5B6570] mt-2 leading-relaxed">
+                    Completa el formulario con tu servicio y datos de contacto para registrar tu solicitud y programar atención técnica.
+                  </p>
                 </div>
 
-                <h2 className="text-2xl font-bold text-[#263238]">
-                  Escríbenos por WhatsApp
-                </h2>
-                
-                <p className="text-sm text-[#5B6570] mt-2 leading-relaxed">
-                  <strong>La manera más rápida de cotizar tu proyecto.</strong> Chatea en tiempo real con uno de nuestros técnicos de gas natural. Puedes enviarnos fotos de tu instalación, planos o contarnos qué necesitas:
-                </p>
-
-                <ul className="mt-4 space-y-2 text-xs sm:text-sm text-[#5B6570]">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#287A1C] flex-shrink-0" />
-                    <span>Instalaciones de gas natural para viviendas y edificios</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#287A1C] flex-shrink-0" />
-                    <span>Reparación urgente de fugas y mantenimiento preventivo</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#287A1C] flex-shrink-0" />
-                    <span>Redes industriales, calderas y estaciones ERM</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#287A1C] flex-shrink-0" />
-                    <span>Puntos y servicio técnico de gasodomésticos en Bogotá</span>
-                  </li>
-                </ul>
-
-                <div className="mt-5 p-3 rounded-xl bg-white/90 border border-emerald-200 text-center">
-                  <span className="text-xs text-[#5B6570] block">Línea Oficial WhatsApp:</span>
-                  <span className="text-xl sm:text-2xl font-extrabold text-[#287A1C] font-mono tracking-wide">
-                    {COMPANY_INFO.phoneDisplay}
-                  </span>
+                <div className="mt-6 pt-2">
+                  <a
+                    href="#formulario-contacto"
+                    className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl text-base font-bold text-white bg-[#0066B3] hover:bg-[#005291] shadow-md hover:shadow-lg transition-all"
+                  >
+                    <span>Enviar solicitud</span>
+                    <ArrowRight className="w-4 h-4 text-white" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4">
-                <a
-                  href={COMPANY_INFO.whatsapp.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl text-base font-bold text-white bg-[#43BE24] hover:bg-[#37A51D] shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5"
-                  aria-label="Abrir WhatsApp para cotizar proyecto de gas"
-                >
-                  <MessageCircle className="w-5 h-5 text-white" aria-hidden="true" />
-                  <span>Chatear por WhatsApp Ahora</span>
-                  <ArrowRight className="w-4 h-4 text-white" aria-hidden="true" />
-                </a>
-                <p className="text-[11px] text-[#5B6570] text-center mt-2">
-                  Atención directa de técnicos de gas • Bogotá y Sabana
-                </p>
+              {/* 2. Prioridad: Escribir por WhatsApp */}
+              <div className="p-7 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-50/70 via-white to-emerald-50/30 border-2 border-emerald-300 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#43BE24] text-white flex items-center justify-center shadow-sm">
+                      <MessageCircle className="w-6 h-6" aria-hidden="true" />
+                    </div>
+                    <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-[#287A1C] border border-emerald-200">
+                      Opción 2
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#263238]">
+                    Escribir por WhatsApp
+                  </h3>
+                  <p className="text-sm text-[#5B6570] mt-2 leading-relaxed">
+                    Escríbenos al <strong>{COMPANY_INFO.phoneDisplay}</strong> para enviarnos detalles, fotos o dudas sobre tu instalación de gas natural.
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-2">
+                  <a
+                    href={COMPANY_INFO.whatsapp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl text-base font-bold text-white bg-[#287A1C] hover:bg-[#1E5F15] shadow-md hover:shadow-lg transition-all"
+                    aria-label={`Escribir por WhatsApp al ${COMPANY_INFO.phoneDisplay}`}
+                  >
+                    <MessageCircle className="w-5 h-5 text-white" aria-hidden="true" />
+                    <span>Escribir por WhatsApp</span>
+                    <ArrowRight className="w-4 h-4 text-white" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
 
-            {/* Direct Call Card */}
-            <div className="p-7 sm:p-8 rounded-3xl bg-gradient-to-br from-sky-50/70 via-white to-sky-50/30 border-2 border-sky-300 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative overflow-hidden">
-              <div className="absolute top-0 right-0 transform translate-x-4 -translate-y-4 w-28 h-28 bg-[#0066B3]/10 rounded-full blur-xl pointer-events-none" />
-
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#0066B3] text-white flex items-center justify-center shadow-md">
-                    <Phone className="w-7 h-7" aria-hidden="true" />
-                  </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sky-200/80 text-[#0066B3] border border-sky-300">
-                    Llamada Telefónica
-                  </span>
-                </div>
-
-                <h2 className="text-2xl font-bold text-[#263238]">
-                  Llámanos Directamente
-                </h2>
-                
-                <p className="text-sm text-[#5B6570] mt-2 leading-relaxed">
-                  <strong>Habla en este instante con un instalador certificado.</strong> Si necesitas resolver dudas técnicas inmediatas, coordinar una visita de obra o cotizar por teléfono:
-                </p>
-
-                <ul className="mt-4 space-y-2 text-xs sm:text-sm text-[#5B6570]">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0066B3] flex-shrink-0" />
-                    <span>Asesoría personalizada sin costo inicial</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0066B3] flex-shrink-0" />
-                    <span>Programación ágil de visitas de inspección técnica</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0066B3] flex-shrink-0" />
-                    <span>Diagnóstico de reparaciones de gas y fugas</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0066B3] flex-shrink-0" />
-                    <span>Claridad total en costos, materiales y tiempos de entrega</span>
-                  </li>
-                </ul>
-
-                <div className="mt-5 p-3 rounded-xl bg-white/90 border border-sky-200 text-center">
-                  <span className="text-xs text-[#5B6570] block">Línea Telefónica Directa:</span>
-                  <span className="text-xl sm:text-2xl font-extrabold text-[#0066B3] font-mono tracking-wide">
-                    {COMPANY_INFO.phoneDisplay}
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4">
-                <a
-                  href={COMPANY_INFO.phoneCallUrl}
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl text-base font-bold text-white bg-[#0066B3] hover:bg-[#005291] shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5"
-                  aria-label={`Llamar al teléfono ${COMPANY_INFO.phoneDisplay}`}
-                >
-                  <Phone className="w-5 h-5 text-white" aria-hidden="true" />
-                  <span>Llamar al {COMPANY_INFO.phoneDisplay}</span>
-                  <ArrowRight className="w-4 h-4 text-white" aria-hidden="true" />
-                </a>
-                <p className="text-[11px] text-[#5B6570] text-center mt-2">
-                  Llamada directa a ingenieros • Sin conmutadores engorrosos
-                </p>
-              </div>
+            {/* Opción secundaria y discreta de llamada telefónica */}
+            <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-[#5B6570]">
+              <span>¿Prefieres llamada telefónica?</span>
+              <a
+                href={COMPANY_INFO.phoneCallUrl}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-[#263238] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors"
+                aria-label={`Llamar al teléfono ${COMPANY_INFO.phoneDisplay}`}
+              >
+                <Phone className="w-3.5 h-3.5 text-[#5B6570]" aria-hidden="true" />
+                <span>Llamar al {COMPANY_INFO.phoneDisplay}</span>
+              </a>
             </div>
-
           </div>
 
           {/* Formulario Propio de Solicitud de Servicio */}
-          <ContactForm />
+          <div id="formulario-contacto" className="scroll-mt-24">
+            <ContactForm />
+          </div>
 
           {/* Dirección de Contacto e Información SIC */}
           <div className="p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">

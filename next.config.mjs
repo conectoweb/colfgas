@@ -51,8 +51,22 @@ const nextConfig = {
     unoptimized: true,
   },
   outputFileTracingRoot: __dirname,
-  // Cabeceras de seguridad para despliegues con servidor Node.js en Hostinger
+  // Cabeceras de seguridad y redirecciones para despliegues con servidor Node.js en Hostinger
   ...(process.env.NEXT_EXPORT !== 'true' && {
+    async redirects() {
+      return [
+        {
+          source: '/services',
+          destination: '/servicios/',
+          permanent: true,
+        },
+        {
+          source: '/services/:path*',
+          destination: '/servicios/:path*',
+          permanent: true,
+        },
+      ];
+    },
     async headers() {
       return [
         {

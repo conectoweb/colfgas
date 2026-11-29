@@ -825,21 +825,13 @@ export default function LandingPage() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col gap-2">
-                <a
-                  href={COMPANY_INFO.whatsapp.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-[#263238] bg-[#43BE24] hover:bg-[#37A51D] shadow-sm transition-all"
+                <Link
+                  href="/contacto"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#0066B3] hover:bg-[#005291] shadow-sm transition-all"
                 >
-                  <span>Escribir por WhatsApp</span>
-                  <ArrowRight className="w-4 h-4 text-[#263238]" aria-hidden="true" />
-                </a>
-                <a
-                  href={COMPANY_INFO.phoneCallUrl}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold text-[#0066B3] bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-all"
-                >
-                  <span>Llamar por Teléfono</span>
-                </a>
+                  <span>Solicitar servicio / Contactar</span>
+                  <ArrowRight className="w-4 h-4 text-white" aria-hidden="true" />
+                </Link>
               </div>
             </div>
 

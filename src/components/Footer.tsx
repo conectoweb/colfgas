@@ -177,21 +177,12 @@ export function Footer() {
                   <span>Teléfono y WhatsApp:</span>
                 </p>
                 <div className="flex flex-col gap-1.5">
-                  <a
-                    href={COMPANY_INFO.phoneCallUrl}
+                  <Link
+                    href="/contacto"
                     className="inline-flex items-center gap-1.5 text-slate-100 hover:text-white font-semibold transition-colors"
                   >
-                    <span>Llamar por teléfono</span>
-                  </a>
-                  <a
-                    href={COMPANY_INFO.whatsapp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Escribir por WhatsApp</span>
-                  </a>
+                    <span>Ver opciones de contacto ({COMPANY_INFO.phoneDisplay})</span>
+                  </Link>
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
                     className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white font-medium transition-colors"

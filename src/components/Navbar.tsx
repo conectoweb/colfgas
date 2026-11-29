@@ -26,6 +26,8 @@ export function Navbar() {
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
 
   const pathname = usePathname();
+  const normalizedPathname =
+    pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
   const servicesDropdownRef = useRef<HTMLDivElement>(null);
   const aboutDropdownRef = useRef<HTMLDivElement>(null);
   const servicesButtonRef = useRef<HTMLButtonElement>(null);
@@ -160,11 +162,11 @@ export function Navbar() {
     setMobileAboutOpen(false);
   };
 
-  const isServicesActive = pathname.startsWith('/servicios');
+  const isServicesActive = normalizedPathname.startsWith('/servicios');
   const isAboutActive =
-    pathname === '/nosotros' ||
-    pathname === '/preguntas-frecuentes' ||
-    pathname === '/mapa-del-sitio';
+    normalizedPathname === '/nosotros' ||
+    normalizedPathname === '/preguntas-frecuentes' ||
+    normalizedPathname === '/mapa-del-sitio';
 
   const getServiceIcon = (name: string, isAll?: boolean) => {
     const lower = name.toLowerCase();
@@ -298,7 +300,7 @@ export function Navbar() {
                 >
                   <div className="rounded-2xl bg-white border border-slate-200 shadow-2xl p-2.5">
                     {SERVICE_SUB_LINKS.map((sub) => {
-                      const isSubActive = pathname === sub.href;
+                      const isSubActive = normalizedPathname === sub.href;
                       const isAll = sub.href === '/servicios';
                       return (
                         <Link
@@ -544,7 +546,7 @@ export function Navbar() {
                   className="pl-3 pr-1 py-1 space-y-1 border-l-2 border-[#0066B3]/30 ml-3.5"
                 >
                   {SERVICE_SUB_LINKS.map((sub) => {
-                    const isSubActive = pathname === sub.href;
+                    const isSubActive = normalizedPathname === sub.href;
                     const isAll = sub.href === '/servicios';
                     return (
                       <Link

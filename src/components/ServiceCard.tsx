@@ -105,14 +105,35 @@ export function ServiceCard({ service, featured = false }: ServiceCardProps) {
 
       {/* Card Action Footer */}
       <div className="px-6 sm:px-8 py-4 bg-slate-50/90 border-t border-slate-100 rounded-b-2xl flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/contacto"
-          className="min-h-[44px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0066B3] hover:text-[#005291] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] rounded-lg px-2"
-          aria-label={`Consultar o cotizar servicio de ${service.title}`}
-        >
-          <span>Consultar servicio</span>
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform motion-reduce:transform-none" aria-hidden="true" />
-        </Link>
+        {service.ctaHref && service.ctaHref.startsWith('http') ? (
+          <a
+            href={service.ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0066B3] hover:text-[#005291] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] rounded-lg px-2"
+            aria-label={`${service.ctaLabel || 'Consultar servicio'} - ${service.title}`}
+          >
+            <span>{service.ctaLabel || 'Consultar servicio'}</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform motion-reduce:transform-none" aria-hidden="true" />
+          </a>
+        ) : (
+          <Link
+            href={service.ctaHref || '/contacto'}
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0066B3] hover:text-[#005291] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] rounded-lg px-2"
+            aria-label={`${service.ctaLabel || 'Consultar o cotizar servicio de'} ${service.title}`}
+          >
+            <span>{service.ctaLabel || 'Consultar servicio'}</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform motion-reduce:transform-none" aria-hidden="true" />
+          </Link>
+        )}
+        {service.detailHref && (
+          <Link
+            href={service.detailHref}
+            className="min-h-[44px] inline-flex items-center text-xs font-bold text-[#263238] hover:text-[#0066B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] rounded-lg px-2"
+          >
+            {service.detailLabel || 'Ver detalle →'}
+          </Link>
+        )}
         {(service.slug === 'residencial' || service.id === 'construccion-redes') && (
           <Link
             href="/servicios/gas-residencial"

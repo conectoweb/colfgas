@@ -25,6 +25,10 @@ export interface ServiceItem {
   needsConfirmation?: boolean;
   confirmationNote?: string;
   iconName: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  detailHref?: string;
+  detailLabel?: string;
 }
 
 export interface SolutionItem {
@@ -232,6 +236,30 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     ],
     normativa: 'Inspección y Trámites',
     iconName: 'ShieldCheck',
+  },
+  {
+    id: 'revision-periodica-obligatoria',
+    slug: 'revision-periodica-obligatoria',
+    title: 'Revisión del gas cada 5 años (RPO)',
+    shortTitle: 'Revisión cada 5 años (RPO)',
+    sector: 'ambos',
+    summary:
+      'En COLFGAS te acompañamos durante el proceso de revisión del gas. Revisamos las condiciones de tu instalación y, si encontramos daños o defectos, podemos realizar las reparaciones necesarias.',
+    description:
+      'En COLFGAS te acompañamos durante el proceso de revisión del gas. Revisamos las condiciones de tu instalación y, si encontramos daños o defectos, podemos realizar las reparaciones necesarias. También te orientamos y coordinamos el proceso de inspección oficial para que tu instalación pueda obtener su certificación y el resultado sea reportado a Vanti. La inspección oficial y la emisión del certificado corresponden al organismo acreditado por ONAC, y Vanti recibe y registra ese certificado.',
+    features: [
+      'Revisión de condiciones de la instalación interna entre los 55 y 60 meses',
+      'Si encontramos daños o defectos, realizamos las reparaciones y ajustes necesarios',
+      'Orientación y coordinación del proceso de inspección oficial',
+      'Inspección oficial y emisión del certificado a cargo del organismo acreditado por ONAC',
+      'El certificado oficial se reporta a Vanti para su registro',
+    ],
+    normativa: 'Revisión cada 5 años • Certificación oficial: Organismo ONAC',
+    iconName: 'ShieldCheck',
+    ctaLabel: 'Solicitar revisión',
+    ctaHref: '/contacto',
+    detailHref: '/servicios/revision-periodica-obligatoria',
+    detailLabel: 'Ver detalle RPO →',
   },
 ];
 
