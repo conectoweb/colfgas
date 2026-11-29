@@ -40,7 +40,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    font-family: Inter, Arial, Helvetica, sans-serif;
     color: var(--brand-graphite);
     background-color: #FFFFFF;
     line-height: 1.6;
@@ -54,7 +54,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     color: var(--brand-graphite);
-    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    font-family: Inter, Arial, Helvetica, sans-serif;
     letter-spacing: normal;
   }
 
@@ -79,7 +79,7 @@
   padding: 12px 20px;
   z-index: 9999;
   font-weight: 600;
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: Inter, Arial, Helvetica, sans-serif;
   border-radius: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transition: top 0.2s ease;

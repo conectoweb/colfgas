@@ -1,16 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { COMPANY_INFO, SITE_METADATA } from '@/lib/constants';
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-manrope',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_METADATA.siteUrl),
@@ -106,7 +98,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es-CO" className={`${manrope.variable} scroll-smooth`}>
+    <html lang="es-CO" className="scroll-smooth">
       <head>
         <link rel="icon" type="image/png" href="/logos/llama-azul.png" />
         <link rel="shortcut icon" href="/logos/llama-azul.png" />

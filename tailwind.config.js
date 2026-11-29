@@ -29,7 +29,7 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          "var(--font-manrope)",
+          "Inter",
           "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
