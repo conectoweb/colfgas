@@ -39,13 +39,13 @@ const FAQS_RPO: FaqItem[] = [
   {
     question: '¿Cómo te ayuda COLFGAS antes de la Revisión Periódica Obligatoria?',
     answer:
-      'En COLFGAS revisamos las condiciones de tu instalación interna de gas, identificamos los ajustes requeridos y realizamos las reparaciones o adecuaciones necesarias para que tu instalación quede en óptimas condiciones antes de la inspección oficial.',
+      'En COLFGAS revisamos las condiciones de tu instalación de gas. Si encontramos daños o defectos, te explicamos qué se debe corregir y te presentamos una cotización; las reparaciones o adecuaciones tienen un costo adicional y solo se realizan con tu aprobación.',
     category: 'Acompañamiento COLFGAS',
   },
   {
     question: '¿Qué ocurre si durante la inspección oficial encuentran defectos?',
     answer:
-      'Si el organismo acreditado encuentra defectos en la instalación interna, puedes corregirlos con nuestro equipo técnico (reparaciones o adecuaciones en tuberías, válvulas, ventilación o puntos de conexión) y luego coordinar una nueva inspección con el organismo acreditado por ONAC.',
+      'Si el organismo acreditado encuentra defectos en la instalación interna, puedes corregirlos con COLFGAS —que los cotiza por separado con costo adicional y los ejecuta solo con tu aprobación— o con otro proveedor competente, y luego coordinar una nueva inspección oficial con un organismo acreditado por ONAC.',
     category: 'Corrección de Defectos',
   },
 ];
@@ -60,7 +60,7 @@ export default function RevisionPeriodicaObligatoriaPage() {
     serviceType:
       'Acompañamiento, revisión técnica, reparaciones de daños o defectos y orientación para la Revisión Periódica Obligatoria (RPO)',
     serviceDescription:
-      'En COLFGAS te acompañamos durante el proceso de revisión del gas. Revisamos las condiciones de tu instalación y, si encontramos daños o defectos, podemos realizar las reparaciones necesarias. También te orientamos y coordinamos el proceso de inspección oficial para que tu instalación pueda obtener su certificación y el resultado sea reportado a Vanti.',
+      'En COLFGAS revisamos las condiciones de tu instalación de gas y te acompañamos durante el proceso de la Revisión Periódica Obligatoria. Si encontramos daños o defectos, te explicamos qué se debe corregir y te presentamos una cotización. Las reparaciones o adecuaciones tienen un costo adicional y solo se realizan con tu aprobación. Después, te orientamos sobre la inspección oficial con el organismo acreditado por ONAC, que emite el certificado y lo reporta a Vanti.',
     areaServed: 'Bogotá, Colombia',
     aboutName: 'Acompañamiento, revisión y reparaciones para la Revisión Periódica Obligatoria del gas (RPO)',
     mentions: [
@@ -74,22 +74,22 @@ export default function RevisionPeriodicaObligatoriaPage() {
   const steps = [
     {
       title: '1. Verifica tu fecha en la factura',
-      desc: 'La RPO es obligatoria entre los 55 y 60 meses. Revisa en tu factura de gas la fecha límite para evitar suspensiones del servicio.',
+      desc: 'La RPO se conoce comúnmente como revisión cada 5 años y su plazo oficial es entre los 55 y 60 meses. Consulta la fecha límite directamente en tu factura de gas.',
       icon: Clock,
     },
     {
-      title: '2. Revisión previa y adecuaciones con COLFGAS',
-      desc: 'Personal competente revisa las condiciones de tu instalación interna y ejecuta las reparaciones o adecuaciones necesarias antes de la visita oficial.',
+      title: '2. Revisión técnica previa con COLFGAS',
+      desc: 'Revisamos las condiciones de tu instalación interna. Si se requieren reparaciones o adecuaciones, COLFGAS las cotiza por separado, tienen costo adicional y solo se realizan con tu aprobación.',
       icon: Wrench,
     },
     {
       title: '3. Inspección oficial por organismo ONAC',
-      desc: 'Un Organismo de Inspección Acreditado por ONAC realiza la inspección oficial, emite el certificado o informe y lo reporta al distribuidor, como Vanti.',
+      desc: 'Un Organismo de Inspección Acreditado por ONAC realiza la inspección oficial, emite el certificado y lo reporta al distribuidor, como Vanti.',
       icon: FileCheck,
     },
     {
       title: '4. Si hay defectos, corrección y nueva inspección',
-      desc: 'En caso de hallazgos o defectos, debes corregirlos y coordinar una nueva inspección con el organismo acreditado por ONAC.',
+      desc: 'Puedes corregir los hallazgos con COLFGAS (cotizados por separado, con costo adicional y previa aprobación) o con otro proveedor competente, y luego coordinar una nueva inspección oficial con un organismo acreditado por ONAC.',
       icon: ClipboardCheck,
     },
   ];
@@ -124,7 +124,7 @@ export default function RevisionPeriodicaObligatoriaPage() {
 
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-[#0066B3] border border-sky-200 mb-3">
               <ShieldCheck className="w-3.5 h-3.5 text-[#0066B3]" aria-hidden="true" />
-              <span>Inspección entre 55 y 60 meses</span>
+              <span>Plazo oficial: entre 55 y 60 meses</span>
             </span>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-normal text-[#263238] leading-tight">
@@ -132,7 +132,7 @@ export default function RevisionPeriodicaObligatoriaPage() {
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-[#5B6570] max-w-3xl leading-relaxed">
-              En COLFGAS te acompañamos durante el proceso de revisión del gas. Revisamos las condiciones de tu instalación y, si encontramos daños o defectos, podemos realizar las reparaciones necesarias. También te orientamos y coordinamos el proceso de inspección oficial para que tu instalación pueda obtener su certificación y el resultado sea reportado a Vanti.
+              En COLFGAS revisamos las condiciones de tu instalación de gas y te acompañamos durante el proceso de la Revisión Periódica Obligatoria (plazo oficial entre <strong>55 y 60 meses</strong>). Si encontramos daños o defectos, te explicamos qué se debe corregir y te presentamos una cotización; las reparaciones o adecuaciones tienen costo adicional y solo se realizan con tu aprobación. La inspección oficial la realiza un organismo acreditado por ONAC, que emite el certificado y lo reporta a Vanti.
             </p>
 
             {/* Primary CTA */}
@@ -141,7 +141,7 @@ export default function RevisionPeriodicaObligatoriaPage() {
                 href="/contacto"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[#0066B3] hover:bg-[#005291] shadow-md transition-all"
               >
-                <span>Solicitar revisión</span>
+                <span>Solicitar revisión técnica</span>
                 <ArrowRight className="w-4 h-4 text-white" aria-hidden="true" />
               </Link>
             </div>
@@ -163,7 +163,7 @@ export default function RevisionPeriodicaObligatoriaPage() {
                   Acompañamiento para la revisión de gas a 5 años
                 </h2>
                 <p className="text-sm sm:text-base text-[#5B6570] leading-relaxed max-w-3xl">
-                  En COLFGAS te acompañamos durante el proceso de revisión del gas. Revisamos las condiciones de tu instalación y, si encontramos daños o defectos, podemos realizar las reparaciones necesarias. La inspección oficial y la emisión del certificado corresponden al organismo acreditado por ONAC, y Vanti recibe y registra ese certificado.
+                  Nuestro servicio incluye la revisión técnica previa, la orientación sobre el proceso y la cotización por separado de cualquier ajuste requerido (con costo adicional y ejecución únicamente bajo tu aprobación), antes de que el organismo acreditado por ONAC realice la inspección oficial, emita el certificado y lo reporte a Vanti.
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-sm text-[#263238]">
                   <li className="flex items-center gap-2 rounded-xl bg-white border border-sky-100 px-3.5 py-2.5 font-medium">
@@ -172,11 +172,11 @@ export default function RevisionPeriodicaObligatoriaPage() {
                   </li>
                   <li className="flex items-center gap-2 rounded-xl bg-white border border-sky-100 px-3.5 py-2.5 font-medium">
                     <CheckCircle2 className="w-4 h-4 text-[#287A1C] flex-shrink-0" aria-hidden="true" />
-                    <span>Identificación de ajustes requeridos</span>
+                    <span>Cotización de ajustes requeridos</span>
                   </li>
                   <li className="flex items-center gap-2 rounded-xl bg-white border border-sky-100 px-3.5 py-2.5 font-medium">
                     <CheckCircle2 className="w-4 h-4 text-[#287A1C] flex-shrink-0" aria-hidden="true" />
-                    <span>Reparaciones o adecuaciones</span>
+                    <span>Reparaciones con aprobación previa</span>
                   </li>
                 </ul>
               </div>
@@ -190,7 +190,7 @@ export default function RevisionPeriodicaObligatoriaPage() {
                 ¿Qué revisamos en tu instalación de gas?
               </h2>
               <p className="text-sm text-[#5B6570] leading-relaxed">
-                Antes de la visita del organismo acreditado, verificamos los puntos técnicos clave para evitar rechazos o suspensiones:
+                Antes de la visita del organismo acreditado, verificamos los puntos técnicos clave para detectar posibles hallazgos y preparar la instalación antes de la visita oficial:
               </p>
               <ul className="space-y-2.5 text-sm text-[#263238]">
                 <li className="flex items-start gap-2.5">
@@ -207,7 +207,7 @@ export default function RevisionPeriodicaObligatoriaPage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#287A1C] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Ajustes o reparaciones necesarias realizadas por personal competente.</span>
+                  <span>Si se requieren ajustes o reparaciones, se cotizan por separado con costo adicional y solo se realizan con tu aprobación.</span>
                 </li>
               </ul>
             </div>
@@ -289,14 +289,14 @@ export default function RevisionPeriodicaObligatoriaPage() {
               ¿Se acerca la fecha de tu Revisión Periódica Obligatoria?
             </h2>
             <p className="text-sm sm:text-base text-[#5B6570] max-w-2xl mx-auto">
-              Contáctanos para revisar tu instalación interna y realizar las adecuaciones necesarias antes de la inspección con el organismo acreditado.
+              Contáctanos para revisar tu instalación interna y, si se requieren reparaciones o adecuaciones, recibir una cotización por separado para ejecutarlas con tu aprobación antes de la inspección oficial con el organismo acreditado por ONAC.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <Link
                 href="/contacto"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-[#0066B3] hover:bg-[#005291] shadow-md transition-all"
               >
-                <span>Solicitar revisión</span>
+                <span>Solicitar revisión técnica</span>
                 <ArrowRight className="w-4 h-4 text-white" aria-hidden="true" />
               </Link>
             </div>
