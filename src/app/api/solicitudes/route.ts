@@ -59,6 +59,27 @@ function formatMysqlDatetime(date: Date): string {
   return date.toISOString().slice(0, 19).replace('T', ' ');
 }
 
+function toSafeError(err: unknown): { code: string; message: string } {
+  if (err && typeof err === 'object') {
+    const e = err as { code?: unknown; message?: unknown };
+    const code = e.code ? String(e.code) : err instanceof Error ? err.message : 'UNKNOWN_ERROR';
+    const message = e.message ? String(e.message).slice(0, 200) : code;
+    return { code, message };
+  }
+  return { code: 'UNKNOWN_ERROR', message: 'Error interno no especificado' };
+}
+
+function controlledDbErrorResponse() {
+  return NextResponse.json(
+    {
+      ok: false,
+      error:
+        'No pudimos guardar tu solicitud en este momento. Por favor intenta nuevamente o contáctanos directamente por WhatsApp o llamada.',
+    },
+    { status: 500 }
+  );
+}
+
 export async function GET() {
   const dbEnv = getDbDiagnostics();
   let emailFromValid = false;
@@ -239,13 +260,55 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Guardar primero en MySQL con consulta parametrizada
+    // 4. Etapas separadas de base de datos con registro seguro por etapa
     const consentDate = new Date();
     let insertId = 0;
 
+    // Etapa 1: configuración de variables
+    let pool: ReturnType<typeof getMysqlPool>;
     try {
-      const pool = getMysqlPool();
-      await ensureSolicitudesTable(pool);
+      pool = getMysqlPool();
+    } catch (err) {
+      const error = toSafeError(err);
+      console.error('[contact-form]', {
+        stage: 'configuración de variables',
+        code: error.code,
+        message: error.message,
+      });
+      return controlledDbErrorResponse();
+    }
+
+    // Etapa 2: conexión MySQL (SELECT 1)
+    try {
+      await testDatabaseConnection(pool);
+    } catch (err) {
+      const error = toSafeError(err);
+      console.error('[contact-form]', {
+        stage: 'conexión MySQL',
+        code: error.code,
+        message: error.message,
+      });
+      return controlledDbErrorResponse();
+    }
+
+    // Etapa 3: verificación / creación segura de tabla
+    try {
+      const exists = await checkSolicitudesTableExists(pool);
+      if (!exists) {
+        await ensureSolicitudesTable(pool);
+      }
+    } catch (err) {
+      const error = toSafeError(err);
+      console.error('[contact-form]', {
+        stage: 'tabla inexistente',
+        code: error.code,
+        message: error.message,
+      });
+      return controlledDbErrorResponse();
+    }
+
+    // Etapa 4: consulta INSERT parametrizada
+    try {
       const [result] = await pool.execute<ResultSetHeader>(
         `INSERT INTO solicitudes_servicio
           (nombre, telefono, direccion, servicios, detalles, preferencia_contacto, consentimiento_aceptado, consentimiento_fecha)
@@ -262,36 +325,17 @@ export async function POST(req: NextRequest) {
         ]
       );
       insertId = result.insertId;
-    } catch (dbErr: unknown) {
-      const errObj =
-        dbErr && typeof dbErr === 'object'
-          ? (dbErr as { code?: unknown; errno?: unknown; sqlState?: unknown; message?: unknown })
-          : null;
-      const code = errObj?.code ? String(errObj.code) : dbErr instanceof Error ? dbErr.message : 'DB_ERROR';
-      const errno = errObj?.errno !== undefined ? String(errObj.errno) : 'N/A';
-      const sqlState = errObj?.sqlState ? String(errObj.sqlState) : 'N/A';
-      const rawMessage = errObj?.message ? String(errObj.message) : '';
-      const safeMessage = rawMessage.slice(0, 180);
-
-      console.error('[solicitudes] Error MySQL:', {
-        code,
-        errno,
-        sqlState,
-        message: safeMessage,
-        env: getDbDiagnostics(),
+    } catch (err) {
+      const error = toSafeError(err);
+      console.error('[contact-form]', {
+        stage: 'consulta INSERT',
+        code: error.code,
+        message: error.message,
       });
-
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            'No pudimos guardar tu solicitud en este momento. Por favor intenta nuevamente o contáctanos directamente por WhatsApp o llamada.',
-        },
-        { status: 500 }
-      );
+      return controlledDbErrorResponse();
     }
 
-    // 5. Enviar notificación por correo (si falla, conservar la solicitud guardada)
+    // Etapa 5: envío por Resend (si falla, conservar el registro en MySQL)
     let emailSent = true;
     try {
       await sendSolicitudNotification({
@@ -304,18 +348,14 @@ export async function POST(req: NextRequest) {
         preferenciaContacto: contactPreference,
         consentimientoFecha: consentDate,
       });
-    } catch (mailErr: unknown) {
+    } catch (err) {
       emailSent = false;
-      const code =
-        mailErr && typeof mailErr === 'object' && 'code' in mailErr
-          ? String((mailErr as { code?: unknown }).code)
-          : mailErr instanceof Error
-          ? mailErr.message
-          : 'RESEND_ERROR';
-      console.error(
-        `[solicitudes] Solicitud #${insertId} guardada, fallo al enviar correo:`,
-        code
-      );
+      const error = toSafeError(err);
+      console.error('[contact-form]', {
+        stage: 'envío por Resend',
+        code: error.code,
+        message: error.message,
+      });
     }
 
     return NextResponse.json(

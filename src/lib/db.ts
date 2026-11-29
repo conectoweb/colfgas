@@ -66,8 +66,6 @@ export async function ensureSolicitudesTable(
 ): Promise<void> {
   if (tableEnsured) return;
 
-  await testDatabaseConnection(activePool);
-
   await activePool.execute(`
     CREATE TABLE IF NOT EXISTS solicitudes_servicio (
       id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
