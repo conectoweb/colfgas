@@ -1,21 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { COMPANY_INFO } from '@/lib/constants';
-import { MessageCircle, CheckCircle2, Phone, AlertCircle } from 'lucide-react';
-
-const SERVICE_OPTIONS = [
-  'Instalación interna residencial',
-  'Instalación interna comercial',
-  'Instalación industrial',
-  'Revisión obligatoria de cinco años',
-  'Mantenimiento de calentadores',
-  'Punto adicional',
-  'Reparaciones',
-  'Mantenimiento de redes',
-  'Trámites y solicitudes',
-] as const;
+import { SERVICE_OPTIONS, ContactPreference } from '@/lib/solicitudes';
+import { MessageCircle, CheckCircle2, Phone, AlertCircle, Loader2, X } from 'lucide-react';
 
 interface FormData {
   fullName: string;
@@ -23,7 +12,7 @@ interface FormData {
   serviceAddress: string;
   serviceTypes: string[];
   description: string;
-  contactPreference: 'whatsapp' | 'llamada';
+  contactPreference: ContactPreference;
   acceptPolicy: boolean;
 }
 
@@ -32,30 +21,79 @@ interface FormErrors {
   phone?: string;
   serviceAddress?: string;
   serviceTypes?: string;
+  description?: string;
   acceptPolicy?: string;
 }
 
+const INITIAL_FORM_STATE: FormData = {
+  fullName: '',
+  phone: '',
+  serviceAddress: '',
+  serviceTypes: [],
+  description: '',
+  contactPreference: 'whatsapp',
+  acceptPolicy: false,
+};
+
 export function ContactForm() {
-  const [formData, setFormData] = useState<FormData>({
-    fullName: '',
-    phone: '',
-    serviceAddress: '',
-    serviceTypes: [],
-    description: '',
-    contactPreference: 'whatsapp',
-    acceptPolicy: false,
-  });
+  const [formData, setFormData] = useState<FormData>(INITIAL_FORM_STATE);
+  const [website, setWebsite] = useState(''); // Honeypot anti-spam
+  const [formStartedAt, setFormStartedAt] = useState<number>(0);
 
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'success'>('idle');
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [savedRequestId, setSavedRequestId] = useState<number | null>(null);
+  const [lastPreference, setLastPreference] = useState<ContactPreference>('whatsapp');
   const [preparedWhatsappUrl, setPreparedWhatsappUrl] = useState<string>(
     COMPANY_INFO.whatsapp.url
   );
 
+  const submitButtonRef = useRef<HTMLButtonElement>(null);
+  const modalCloseButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setFormStartedAt(Date.now());
+  }, []);
+
+  const handleCloseModal = () => {
+    setShowSuccessModal(false);
+    requestAnimationFrame(() => {
+      submitButtonRef.current?.focus();
+    });
+  };
+
+  useEffect(() => {
+    if (!showSuccessModal) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      modalCloseButtonRef.current?.focus();
+    }, 10);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        handleCloseModal();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [showSuccessModal]);
+
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
 
-    if (!formData.fullName.trim()) {
+    if (!formData.fullName.trim() || formData.fullName.trim().length < 2) {
       newErrors.fullName = 'Por favor ingresa tu nombre.';
     }
 
@@ -65,12 +103,16 @@ export function ContactForm() {
       newErrors.phone = 'Ingresa un formato de teléfono válido (ej. 320 827 1724).';
     }
 
-    if (!formData.serviceAddress.trim()) {
+    if (!formData.serviceAddress.trim() || formData.serviceAddress.trim().length < 4) {
       newErrors.serviceAddress = 'Por favor ingresa la dirección donde requieres el servicio.';
     }
 
     if (formData.serviceTypes.length === 0) {
       newErrors.serviceTypes = 'Selecciona al menos un tipo de servicio.';
+    }
+
+    if (formData.description.trim().length > 1500) {
+      newErrors.description = 'La descripción adicional no puede superar los 1500 caracteres.';
     }
 
     if (!formData.acceptPolicy) {
@@ -89,6 +131,7 @@ export function ContactForm() {
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
+    if (submitError) setSubmitError(null);
   };
 
   const handleServiceToggle = (service: string) => {
@@ -102,39 +145,92 @@ export function ContactForm() {
     if (errors.serviceTypes) {
       setErrors((prev) => ({ ...prev, serviceTypes: undefined }));
     }
+    if (submitError) setSubmitError(null);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setSubmitError(null);
+
     if (!validate()) {
       setStatus('idle');
       return;
     }
 
-    const preferenceLabel =
-      formData.contactPreference === 'llamada' ? 'Llamada telefónica' : 'WhatsApp';
+    setIsSubmitting(true);
 
-    const text = `*SOLICITUD DE SERVICIO - COLFGAS CONSTRUCCIONES S.A.S.*
+    try {
+      const response = await fetch('/api/solicitudes/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          fullName: formData.fullName.trim(),
+          phone: formData.phone.trim(),
+          serviceAddress: formData.serviceAddress.trim(),
+          serviceTypes: formData.serviceTypes,
+          description: formData.description.trim(),
+          contactPreference: formData.contactPreference,
+          acceptPolicy: formData.acceptPolicy,
+          website,
+          formStartedAt: formStartedAt || Date.now(),
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        id?: number;
+        error?: string;
+        fieldErrors?: FormErrors;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        if (data?.fieldErrors) {
+          setErrors((prev) => ({ ...prev, ...data.fieldErrors }));
+        }
+        setSubmitError(
+          data?.error ||
+            'No fue posible registrar tu solicitud en este momento. Por favor intenta de nuevo o contáctanos por WhatsApp o llamada.'
+        );
+        setStatus('idle');
+        return;
+      }
+
+      const preferenceLabel =
+        formData.contactPreference === 'llamada' ? 'Llamada telefónica' : 'WhatsApp';
+
+      const whatsappSummary = `*SOLICITUD #${data.id ?? ''} - COLFGAS CONSTRUCCIONES S.A.S.*
 👤 *Nombre:* ${formData.fullName.trim()}
 📞 *Teléfono:* ${formData.phone.trim()}
-📍 *Dirección del servicio:* ${formData.serviceAddress.trim()}
-🛠️ *Tipos de servicio:* ${formData.serviceTypes.join(', ')}
-📲 *Prefiere contacto por:* ${preferenceLabel}${
-      formData.description.trim()
-        ? `\n📝 *Descripción:* ${formData.description.trim()}`
-        : ''
+📍 *Dirección:* ${formData.serviceAddress.trim()}
+🛠️ *Servicios:* ${formData.serviceTypes.join(', ')}
+📲 *Preferencia:* ${preferenceLabel}${
+        formData.description.trim()
+          ? `\n📝 *Detalles:* ${formData.description.trim()}`
+          : ''
+      }`;
+
+      setPreparedWhatsappUrl(
+        `https://wa.me/${COMPANY_INFO.whatsapp.number}?text=${encodeURIComponent(
+          whatsappSummary
+        )}`
+      );
+      setLastPreference(formData.contactPreference);
+      setSavedRequestId(typeof data.id === 'number' ? data.id : null);
+      setStatus('success');
+      setShowSuccessModal(true);
+      setFormData(INITIAL_FORM_STATE);
+      setFormStartedAt(Date.now());
+    } catch {
+      setSubmitError(
+        'Ocurrió un problema de conexión al enviar tu solicitud. Por favor intenta de nuevo o contáctanos por WhatsApp o llamada.'
+      );
+      setStatus('idle');
+    } finally {
+      setIsSubmitting(false);
     }
-
-_Enviado desde el formulario del sitio web de COLFGAS_`;
-
-    const encoded = encodeURIComponent(text);
-    const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsapp.number}?text=${encoded}`;
-
-    setPreparedWhatsappUrl(whatsappUrl);
-    if (formData.contactPreference === 'whatsapp') {
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    }
-    setStatus('success');
   };
 
   return (
@@ -164,11 +260,13 @@ _Enviado desde el formulario del sitio web de COLFGAS_`;
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-[#287A1C] flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div className="text-xs sm:text-sm">
-              <p className="font-bold text-[#287A1C]">¡Solicitud preparada correctamente!</p>
+              <p className="font-bold text-[#287A1C]">
+                ¡Solicitud {savedRequestId ? `#${savedRequestId} ` : ''}registrada correctamente!
+              </p>
               <p className="mt-1 text-emerald-900">
-                {formData.contactPreference === 'whatsapp'
-                  ? 'Preparamos tu mensaje para enviarlo por WhatsApp. Si la ventana no se abrió automáticamente, usa el botón de abajo.'
-                  : `Elegiste contacto por llamada telefónica. Puedes llamarnos directamente al ${COMPANY_INFO.phoneDisplay} o enviar tu resumen por WhatsApp.`}
+                {lastPreference === 'whatsapp'
+                  ? 'Guardamos tu solicitud y nuestro equipo te contactará por WhatsApp. Si deseas acelerar la atención, puedes enviarnos el resumen ahora.'
+                  : `Guardamos tu solicitud y nuestro equipo te contactará por llamada telefónica. También puedes llamarnos directamente al ${COMPANY_INFO.phoneDisplay}.`}
               </p>
             </div>
           </div>
@@ -193,7 +291,34 @@ _Enviado desde el formulario del sitio web de COLFGAS_`;
         </div>
       )}
 
+      {submitError && (
+        <div
+          role="alert"
+          className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 flex items-start gap-3 text-xs sm:text-sm"
+        >
+          <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
+          <div>
+            <p className="font-bold text-rose-800">No se pudo completar el envío</p>
+            <p className="mt-0.5">{submitError}</p>
+          </div>
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        {/* Campo trampa anti-spam (oculto para usuarios reales) */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="website">Sitio web</label>
+          <input
+            type="text"
+            id="website"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* Nombre */}
           <div>
@@ -410,8 +535,22 @@ _Enviado desde el formulario del sitio web de COLFGAS_`;
             value={formData.description}
             onChange={handleTextChange}
             placeholder="Cuéntanos detalles adicionales si lo deseas (ej. tipo de inmueble, cantidad de puntos o equipo a revisar)..."
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-[#263238] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066B3]"
+            className={`w-full px-4 py-3 rounded-xl border text-sm text-[#263238] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0066B3] ${
+              errors.description ? 'border-rose-500 bg-rose-50/40' : 'border-slate-300 bg-white'
+            }`}
+            aria-invalid={!!errors.description}
+            aria-describedby={errors.description ? 'description-error' : undefined}
           />
+          {errors.description && (
+            <p
+              id="description-error"
+              role="alert"
+              className="mt-1.5 text-xs text-rose-600 font-medium flex items-center gap-1"
+            >
+              <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+              <span>{errors.description}</span>
+            </p>
+          )}
         </div>
 
         {/* Autorización de tratamiento de datos */}
@@ -458,10 +597,19 @@ _Enviado desde el formulario del sitio web de COLFGAS_`;
         {/* Botón de envío */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
           <button
+            ref={submitButtonRef}
             type="submit"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-[#0066B3] hover:bg-[#005291] shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] min-h-[48px]"
+            disabled={isSubmitting}
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-[#0066B3] hover:bg-[#005291] disabled:opacity-60 disabled:cursor-not-allowed shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] min-h-[48px]"
           >
-            <span>Enviar Solicitud</span>
+            {isSubmitting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                <span>Enviando…</span>
+              </>
+            ) : (
+              <span>Enviar Solicitud</span>
+            )}
           </button>
           <a
             href={COMPANY_INFO.whatsapp.url}
@@ -474,6 +622,76 @@ _Enviado desde el formulario del sitio web de COLFGAS_`;
           </a>
         </div>
       </form>
+
+      {/* Modal de Confirmación Accesible */}
+      {showSuccessModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+          onClick={handleCloseModal}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-success-title"
+            aria-describedby="modal-success-desc"
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md rounded-3xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8 text-center space-y-5"
+          >
+            <button
+              type="button"
+              onClick={handleCloseModal}
+              aria-label="Cerrar ventana de confirmación"
+              className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-[#263238] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] transition-colors"
+            >
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
+
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-[#287A1C] flex items-center justify-center">
+              <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
+            </div>
+
+            <div className="space-y-2">
+              <h3
+                id="modal-success-title"
+                className="text-xl sm:text-2xl font-bold text-[#263238]"
+              >
+                ¡Solicitud recibida!
+              </h3>
+              <p
+                id="modal-success-desc"
+                className="text-sm text-[#5B6570] leading-relaxed"
+              >
+                Gracias por contactar a COLFGAS. Nos comunicaremos contigo por teléfono o WhatsApp.
+              </p>
+              {savedRequestId && (
+                <p className="text-xs font-semibold text-[#0066B3] pt-1">
+                  Número de referencia: #{savedRequestId}
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-2.5 pt-2">
+              <button
+                ref={modalCloseButtonRef}
+                type="button"
+                onClick={handleCloseModal}
+                className="w-full min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-bold text-white bg-[#0066B3] hover:bg-[#005291] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066B3] transition-colors"
+              >
+                Cerrar
+              </button>
+              <a
+                href={preparedWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[#263238] bg-[#43BE24] hover:bg-[#37A51D] transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Enviar resumen por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
