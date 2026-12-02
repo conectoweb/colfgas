@@ -19,9 +19,10 @@ const securityHeaders = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://www.googletagmanager.com",
+      "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com",
       "font-src 'self'",
-      "connect-src 'self' https://www.googletagmanager.com",
+      // AQUÍ AGREGAMOS LOS DOMINIOS DE GOOGLE ANALYTICS:
+      "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com",
       "frame-src 'self' https://www.googletagmanager.com",
       "frame-ancestors 'self'",
       "base-uri 'self'",
