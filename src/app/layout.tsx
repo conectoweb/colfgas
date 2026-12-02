@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { GoogleTagManager } from '@next/third-parties/google';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -100,12 +101,22 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es-CO" className="scroll-smooth">
+      <GoogleTagManager gtmId="GTM-KSMPGQNV" />
       <head>
         <link rel="icon" type="image/png" href="/logos/llama-azul.png" />
         <link rel="shortcut icon" href="/logos/llama-azul.png" />
         <link rel="apple-touch-icon" href="/logos/llama-azul.png" />
       </head>
       <body className="font-sans min-h-screen flex flex-col bg-white text-[#263238] antialiased selection:bg-[#007afd]/20 selection:text-[#0066B3]">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-KSMPGQNV"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         {/* Skip to Main Content Link for Keyboard / Screen Reader Accessibility */}
         <a href="#main-content" className="skip-link">
           Saltar al contenido principal
