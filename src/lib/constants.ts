@@ -91,17 +91,16 @@ export const COMPANY_INFO = {
   whatsapp: {
     number: '573208271724',
     display: '320 827 1724',
-    url: 'https://wa.me/573208271724',
+    url: 'https://wa.me/573208271724?text=Hola%20COLFGAS%20CONSTRUCCIONES%20SAS,%20estoy%20necesitando%20asesor%C3%ADa%20personalizada',
     defaultMessage:
-      'Hola, me comunico desde el sitio web de COLFGAS CONSTRUCCIONES S.A.S. Deseo solicitar asesoría o cotización para un servicio de gas natural.',
+      'Hola COLFGAS CONSTRUCCIONES SAS, estoy necesitando asesoría personalizada',
     isConfirmed: true,
   },
   contactAddress: 'Calle 75 #105C-15, Bogotá, Colombia',
   address: 'Calle 75 #105C-15, Bogotá, Colombia',
   isAddressConfirmed: true,
   addressDetails: 'Dirección de contacto: Calle 75 #105C-15, Bogotá, Colombia',
-  googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Calle+75+%23105C-15%2C+Bogot%C3%A1%2C+Colombia',
+  googleMapsUrl: 'https://maps.app.goo.gl/xB7uuYuDvDgdqKkN8',
   coverageArea: '[CONFIRMAR COBERTURA EXACTA CON COLFGAS]',
   hours: '[CONFIRMAR HORARIO EXACTO CON COLFGAS]',
   email: 'colfgas@gmail.com',
