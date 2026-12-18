@@ -71,8 +71,8 @@ export default function ContactoPage() {
               <span>Técnicos Certificados por el SENA</span>
             </div>
             <div className="flex items-center gap-1.5 font-medium">
-              <CheckCircle2 className="w-4 h-4 text-[#0066B3]" aria-hidden="true" />
-              <span>Teléfono y WhatsApp: 320 827 1724</span>
+             {/* <CheckCircle2 className="w-4 h-4 text-[#0066B3]" aria-hidden="true" />
+               <span>Teléfono y WhatsApp: 320 827 1724</span> */}
             </div>
             <div className="flex items-center gap-1.5 font-medium">
               <CheckCircle2 className="w-4 h-4 text-[#287A1C]" aria-hidden="true" />
